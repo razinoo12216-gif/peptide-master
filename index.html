@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Peptide Master Reference</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #04080f;
+  --surface: #080e1a;
+  --card: #0c1424;
+  --card-hover: #101c30;
+  --border: #1a2a40;
+  --blue: #2196f3;
+  --blue-light: #64b5f6;
+  --blue-dim: #2196f315;
+  --blue-glow: #2196f330;
+  --cyan: #00bcd4;
+  --violet: #7c4dff;
+  --text: #e8f0fe;
+  --muted: #5a7a9a;
+  --muted2: #3a5a7a;
+  --green: #00e676;
+  --amber: #ffab40;
+  --red: #ff5252;
+  --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(180deg, #060d1a 0%, #04080f 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 20px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+
+.header-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+
+.header h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.3px;
+}
+
+.header p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.search-wrap {
+  flex: 1;
+  position: relative;
+}
+
+.search-wrap input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px 9px 34px;
+  color: var(--text);
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-wrap input:focus { border-color: var(--blue); }
+.search-wrap input::placeholder { color: var(--muted2); }
+
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ── CATEGORY FILTER ── */
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 14px 20px 0;
+  scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+
+.filter-btn {
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--blue-dim);
+  border-color: var(--blue);
+  color: var(--blue-light);
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+  display: flex;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.stat {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stat span {
+  color: var(--blue-light);
+  font-weight: 600;
+}
+
+/* ── GRID ── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 16px 20px 40px;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 0 20px var(--blue-glow);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 16px 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.card-title-wrap { flex: 1; min-width: 0; }
+
+.card-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.card-alias {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.card-tags {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--blue-dim);
+  color: var(--blue-light);
+  border: 1px solid var(--blue)30;
+}
+
+.tag.green { background: #00e67615; color: var(--green); border-color: #00e67630; }
+.tag.amber { background: #ffab4015; color: var(--amber); border-color: #ffab4030; }
+.tag.violet { background: #7c4dff15; color: #b39ddb; border-color: #7c4dff30; }
+.tag.red { background: #ff525215; color: #ff8a80; border-color: #ff525230; }
+.tag.cyan { background: #00bcd415; color: var(--cyan); border-color: #00bcd430; }
+
+.chevron {
+  color: var(--muted);
+  font-size: 18px;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+
+.card.open .chevron { transform: rotate(180deg); }
+
+/* ── CARD BODY ── */
+.card-body {
+  display: none;
+  padding: 0 16px 16px;
+}
+
+.card.open .card-body { display: block; }
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.tab.active {
+  color: var(--blue-light);
+  border-bottom-color: var(--blue);
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── SECTIONS ── */
+.section-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 8px;
+  margin-top: 14px;
+}
+
+.section-label:first-child { margin-top: 0; }
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.info-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.info-box-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.info-box-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.4;
+}
+
+.info-box-value.blue { color: var(--blue-light); }
+.info-box-value.green { color: var(--green); }
+.info-box-value.amber { color: var(--amber); }
+
+.desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+/* ── BENEFIT LIST ── */
+.benefit-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.benefit-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.benefit-list li::before {
+  content: '✓';
+  color: var(--blue-light);
+  font-weight: 700;
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── TIMELINE ── */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.tl-item {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 14px;
+  position: relative;
+}
+
+.tl-item:last-child { padding-bottom: 0; }
+
+.tl-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 28px;
+}
+
+.tl-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 2px solid var(--blue-light);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.tl-line {
+  width: 1px;
+  flex: 1;
+  background: var(--border);
+  margin-top: 4px;
+}
+
+.tl-item:last-child .tl-line { display: none; }
+
+.tl-time {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--blue-light);
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+
+.tl-text {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ── DOSING TABLE ── */
+.dose-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.dose-table th {
+  text-align: left;
+  padding: 7px 10px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.dose-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border)80;
+  color: var(--text);
+  line-height: 1.4;
+  vertical-align: top;
+}
+
+.dose-table tr:last-child td { border-bottom: none; }
+
+.dose-table td:first-child {
+  color: var(--blue-light);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── WARNING BOX ── */
+.warn-box {
+  background: #ff525210;
+  border: 1px solid #ff525230;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 11px;
+  color: #ff8a80;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.warn-box strong {
+  color: var(--red);
+  display: block;
+  margin-bottom: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.note-box {
+  background: var(--blue-dim);
+  border: 1px solid var(--blue)30;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 11px;
+  color: var(--blue-light);
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+/* ── HIDE/SHOW ── */
+.hidden { display: none !important; }
+
+/* ── DISCLAIMER ── */
+.disclaimer {
+  text-align: center;
+  padding: 20px;
+  font-size: 10px;
+  color: var(--muted2);
+  border-top: 1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-brand">Peptide Master</div>
+  <h1>Peptide Master File</h1>
+  <p>Educational reference — dosing, cycles, timelines, benefits, side effects</p>
+  <div class="search-row">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search peptides, benefits, effects…" oninput="filterCards()">
+    </div>
+  </div>
+</div>
+
+<div class="filter-bar" id="filterBar">
+  <button class="filter-btn active" onclick="filterCat('all', this)">All</button>
+  <button class="filter-btn" onclick="filterCat('growth', this)">Growth Hormone</button>
+  <button class="filter-btn" onclick="filterCat('repair', this)">Repair</button>
+  <button class="filter-btn" onclick="filterCat('metabolic', this)">Metabolic</button>
+  <button class="filter-btn" onclick="filterCat('cognitive', this)">Cognitive</button>
+  <button class="filter-btn" onclick="filterCat('aesthetic', this)">Aesthetic</button>
+  <button class="filter-btn" onclick="filterCat('sexual', this)">Sexual Health</button>
+  <button class="filter-btn" onclick="filterCat('longevity', this)">Longevity</button>
+</div>
+
+<div class="stats-bar">
+  <div class="stat">Peptides: <span id="visibleCount">20</span></div>
+  <div class="stat">Tap card to expand</div>
+</div>
+
+<div class="grid" id="cardGrid">
+
+<!-- ═══════════════════════════════════════════════════════
+     1. CJC-1295 No DAC + IPAMORELIN
+═══════════════════════════════════════════════════════ -->
+<div class="card" data-cats="growth repair" data-name="CJC-1295 Ipamorelin growth hormone GHRH GHRP muscle sleep recovery">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#0d2137;">🌙</div>
+    <div class="card-title-wrap">
+      <div class="card-name">CJC-1295 (No DAC) + Ipamorelin</div>
+      <div class="card-alias">Growth Hormone Optimisation Stack</div>
+      <div class="card-tags">
+        <span class="tag">Growth Hormone</span>
+        <span class="tag green">Muscle</span>
+        <span class="tag amber">Fat Loss</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'cjc-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'cjc-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'cjc-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'cjc-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'cjc-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'cjc-vs')">vs Tesamorelin</div>
+    </div>
+    <div id="cjc-overview" class="tab-panel active">
+      <p class="desc">A dual-compound GHRH + GHRP stack. CJC-1295 (No DAC) is a growth hormone releasing hormone analogue that triggers the pituitary to release GH. Ipamorelin is a selective GHRP that amplifies the pulse without raising cortisol or prolactin. Together they produce a strong, clean GH pulse — superior to either alone.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">GHRH + GHRP combo</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Unapproved (research only)</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">SubQ · pre-bed or pre-gym</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Moderate (human GH data)</div></div>
+      </div>
+    </div>
+    <div id="cjc-dose" class="tab-panel">
+            <div class="section-label">Dosing Protocol</div>
+      <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Starter Dose</td><td>8 clicks (528mcg total — 264mcg each)</td></tr>
+        <tr><td>Standard Dose</td><td>10–11 clicks (660–726mcg)</td></tr>
+        <tr><td>Upper Range</td><td>13 clicks (858mcg) — advanced</td></tr>
+        <tr><td>Frequency</td><td>5x per week</td></tr>
+        <tr><td>Timing</td><td>Before bed OR pre-gym if training in evening</td></tr>
+        <tr><td>Fast Before</td><td>Minimum 2 hours — non-negotiable</td></tr>
+        <tr><td>Eat After</td><td>30 minutes minimum post-injection</td></tr>
+        <tr><td>Injection</td><td>Subcutaneous</td></tr>
+      </table>
+      <div class="note-box">Rest days: skip the dose. Run 5 on, 2 off. Pre-bed timing is primary — switch to pre-gym on evening training days for fat oxidation during session.</div>
+    </div>
+    <div id="cjc-timeline" class="tab-panel">
+            <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Days 3–5</div><div class="tl-text">Less morning grogginess, waking more refreshed. Sleep duration may increase as repair demand rises.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Days 7–10</div><div class="tl-text">Vivid dreams begin — sign of GH pulse firing in deep sleep. First strength improvements in gym.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 2–3</div><div class="tl-text">Skin glow noticeable. Muscle fullness improving. Elevated libido common. Appetite increase.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 4–6</div><div class="tl-text">Body composition visibly shifting. Fat mobilisation accelerating. IGF-1 at sustained peak — may cause acne on chin/jawline.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 6–10</div><div class="tl-text">Visible recomp — muscle gaining, fat reducing simultaneously. Recovery dramatically faster.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 10–16</div><div class="tl-text">Peak protocol results. Full IGF-1 elevation sustained. Body operating at highest anabolic efficiency.</div></div></div>
+      </div>
+    </div>
+    <div id="cjc-benefits" class="tab-panel">
+            <ul class="benefit-list">
+        <li>Triggers natural pulsatile GH release from pituitary</li>
+        <li>Elevated IGF-1 driving muscle protein synthesis</li>
+        <li>Accelerated fat oxidation — especially overnight</li>
+        <li>Deep sleep enhancement and REM improvement</li>
+        <li>Faster muscle recovery between sessions</li>
+        <li>Lean muscle growth without water retention</li>
+        <li>Skin quality improvement via IGF-1 collagen support</li>
+        <li>Improved body composition — fat loss + muscle gain simultaneously</li>
+        <li>Increased appetite — supports hitting protein/caloric targets</li>
+        <li>Bone density support</li>
+        <li>Enhanced immune function</li>
+      </ul>
+    </div>
+    <div id="cjc-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>IGF-1 driven acne — chin, jaw, cheeks (weeks 4–6). Use salicylic acid cleanser.</li>
+        <li>Water retention in hands/feet at higher doses</li>
+        <li>Tingling/numbness in hands — early carpal tunnel signal, reduce dose immediately</li>
+        <li>Increased hunger — manageable, use to hit macros</li>
+        <li>Sleep extension — body claiming extra hours for repair</li>
+        <li>Injection-site redness; occasional flushing or headache</li>
+        <li>Raised IGF-1 and blood glucose — relevant if pre-diabetic</li>
+      </ul>
+      <div class="warn-box"><strong>Alcohol Interaction</strong>Alcohol suppresses GH secretion. Skip the dose on nights of drinking OR inject minimum 2 hours before first drink. Nicotine within ~2 hours of injection also blunts the GH pulse.</div>
+    </div>
+    <div id="cjc-vs" class="tab-panel">
+      <div class="section-label">CJC + Ipa vs Tesamorelin</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>CJC + Ipa</th><th>Tesamorelin</th></tr>
+        <tr><td>Muscle Growth</td><td>Strong ✓</td><td>Moderate</td></tr>
+        <tr><td>Visceral Fat</td><td>Indirect</td><td>Clinically proven ✓</td></tr>
+        <tr><td>Cognition</td><td>Indirect</td><td>Clinically proven ✓</td></tr>
+        <tr><td>Side Effects</td><td>More acne/water</td><td>Cleaner ✓</td></tr>
+        <tr><td>Regulatory Status</td><td>Unapproved</td><td>FDA approved ✓</td></tr>
+        <tr><td>Pens</td><td>One blended pen</td><td>One pen</td></tr>
+        <tr><td>Appetite</td><td>Increases ✓</td><td>Neutral</td></tr>
+      </table>
+      <div class="note-box">Verdict: CJC + Ipamorelin suits a muscle-building phase. Tesamorelin suits a later phase focused on fat loss and cognition, and can be paired with Ipamorelin.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     2. GHK-CU
+═══════════════════════════════════════════════════════ -->
+<div class="card" data-cats="aesthetic repair" data-name="GHK-CU copper peptide collagen skin hair anti-aging wrinkles">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#0d1a10;">✨</div>
+    <div class="card-title-wrap">
+      <div class="card-name">GHK-Cu</div>
+      <div class="card-alias">Copper Peptide — Cellular Regeneration & Anti-Ageing</div>
+      <div class="card-tags">
+        <span class="tag green">Aesthetic</span>
+        <span class="tag">Repair</span>
+        <span class="tag cyan">Hair</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'ghk-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'ghk-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'ghk-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'ghk-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'ghk-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'ghk-vs')">vs BPC-157</div>
+    </div>
+    <div id="ghk-overview" class="tab-panel active">
+      <p class="desc">A naturally occurring copper-binding peptide found in human plasma. One of the most researched anti-ageing compounds. Stimulates collagen synthesis, accelerates tissue repair, supports hair follicle health, and has significant neuroplasticity benefits. Split dosing morning and evening is optimal — the evening dose synergises with CJC's overnight repair window.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Copper peptide</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Unapproved injectable (topical in cosmetics)</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">SubQ · morning + evening</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Moderate (topical/skin) · Limited (injected)</div></div>
+      </div>
+    </div>
+    <div id="ghk-dose" class="tab-panel">
+            <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Morning Dose</td><td>1.82–2.27mg (4–5 units)</td></tr>
+        <tr><td>Evening Dose</td><td>0.91–1.36mg (2–3 units)</td></tr>
+        <tr><td>Total Daily</td><td>2.73–3.63mg — optimal range</td></tr>
+        <tr><td>Hard Ceiling</td><td>4mg/day — diminishing returns above this</td></tr>
+        <tr><td>Unit Size</td><td>0.455mg per unit</td></tr>
+        <tr><td>Frequency</td><td>Daily — no cycling required at this stage</td></tr>
+        <tr><td>Food Timing</td><td>No restriction — any time</td></tr>
+        <tr><td>Injection</td><td>Subcutaneous</td></tr>
+      </table>
+      <div class="note-box">Evening dose is critical — do not skip. CJC fires GH pulse overnight → tissue repair demand spikes → GHK-Cu present in this window amplifies collagen synthesis output significantly.</div>
+    </div>
+    <div id="ghk-timeline" class="tab-panel">
+            <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Days 1–7</div><div class="tl-text">Skin glow begins — often noticed by others before self. Subtle tightening.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 2–3</div><div class="tl-text">Skin texture improving. Fine lines softening. Muscle tone appearing improved.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 4–6</div><div class="tl-text">Scar softening begins. Hair quality improving. Antioxidant effects visible in skin clarity.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 6–10</div><div class="tl-text">Deeper collagen remodelling. Skin elasticity measurably improved. Neuroplasticity benefits emerging.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 10–12+</div><div class="tl-text">Peak collagen density. Scar tissue substantially remodelled. Full systemic anti-ageing effects compounding.</div></div></div>
+      </div>
+    </div>
+    <div id="ghk-benefits" class="tab-panel">
+            <ul class="benefit-list">
+        <li>Stimulates collagen and elastin synthesis</li>
+        <li>Reduces fine lines and wrinkles</li>
+        <li>Improves skin firmness and elasticity</li>
+        <li>Accelerates wound healing and skin repair</li>
+        <li>Scar tissue remodelling and softening</li>
+        <li>Enlarges hair follicles — extends growth phase</li>
+        <li>Blocks DHT at follicle level — reduces hair loss</li>
+        <li>Powerful antioxidant — neutralises free radical damage</li>
+        <li>Neuroplasticity support — BDNF upregulation</li>
+        <li>Anti-inflammatory systemically</li>
+        <li>Improves skin tone and even pigmentation</li>
+        <li>Supports cartilage and connective tissue health</li>
+        <li>Activates longevity-associated repair genes</li>
+      </ul>
+    </div>
+    <div id="ghk-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Injection-site redness, stinging or small bruises</li>
+        <li>Headache or nausea at higher doses</li>
+        <li>Flushing or light-headedness shortly after dosing</li>
+        <li>Fatigue or lethargy if copper load is too high (stay under ~4mg/day)</li>
+        <li>Possible skin sensitivity or breakouts as skin remodels in the first weeks</li>
+        <li>Long-term injectable safety data is limited</li>
+      </ul>
+      <div class="warn-box"><strong>Copper Load</strong>Avoid with Wilson's disease or any copper-metabolism disorder. Don't stack with other copper supplements, and don't exceed the daily ceiling.</div>
+    </div>
+    <div id="ghk-vs" class="tab-panel">
+      <div class="section-label">GHK-Cu vs BPC-157</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>GHK-Cu</th><th>BPC-157</th></tr>
+        <tr><td>Primary Target</td><td>Skin, collagen, hair</td><td>Gut, tendon, nerve</td></tr>
+        <tr><td>Skin / Anti-ageing</td><td>Strong ✓</td><td>Minimal</td></tr>
+        <tr><td>Injury Repair</td><td>Moderate</td><td>Strong ✓</td></tr>
+        <tr><td>Hair</td><td>Supported ✓</td><td>Not a focus</td></tr>
+        <tr><td>Gut Health</td><td>Minimal</td><td>Strong ✓</td></tr>
+        <tr><td>Human Evidence</td><td>Topical studies ✓</td><td>Very limited</td></tr>
+        <tr><td>Stacking</td><td>Pairs well with BPC</td><td>Pairs well with GHK-Cu</td></tr>
+      </table>
+      <div class="note-box">Verdict: GHK-Cu for skin quality and hair, BPC-157 for injury and gut. They address different problems and are commonly run together.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AHK-Cu ═══ -->
+<div class="card" data-cats="aesthetic repair" data-name="AHK-Cu copper peptide hair growth follicle thinning skin collagen">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#0d1a14;">💇</div>
+    <div class="card-title-wrap">
+      <div class="card-name">AHK-Cu</div>
+      <div class="card-alias">Copper Tripeptide — Hair Growth & Skin Remodelling</div>
+      <div class="card-tags">
+        <span class="tag green">Aesthetic</span>
+        <span class="tag amber">Hair</span>
+        <span class="tag ">Repair</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'ahk-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'ahk-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'ahk-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'ahk-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'ahk-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'ahk-vs')">vs GHK-Cu</div>
+    </div>
+    <div id="ahk-overview" class="tab-panel active">
+      <p class="desc">A copper-binding tripeptide (alanyl-histidyl-lysine) related to GHK-Cu. Where GHK-Cu is the broader skin and collagen peptide, AHK-Cu is the one more associated with hair follicles. Lab studies show it stimulating dermal papilla cells and supporting longer hair growth phases. It is used topically on the scalp, by microneedling, or injected. Human clinical evidence is thin.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Copper tripeptide</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Unapproved injectable (topical in cosmetics)</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">Topical or SubQ · daily</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Limited (lab and small studies)</div></div>
+      </div>
+    </div>
+    <div id="ahk-dose" class="tab-panel">
+      <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Topical</td><td>0.5–2% serum, applied to scalp once daily</td></tr>
+        <tr><td>Microneedling</td><td>Serum applied after needling, 1x weekly at most</td></tr>
+        <tr><td>Injectable</td><td>Anecdotal: ~1–2mg daily SubQ — no validated dose</td></tr>
+        <tr><td>Cycle</td><td>12 weeks on / 4 weeks off, then reassess</td></tr>
+        <tr><td>Food Timing</td><td>No restriction</td></tr>
+        <tr><td>Pair With</td><td>GHK-Cu and a DHT-blocking routine if hair loss is hormonal</td></tr>
+      </table>
+      <div class="note-box">Hair results take months. Photograph the scalp at the same angle and lighting every 4 weeks to judge response.</div>
+      <div class="warn-box"><strong>Copper Load</strong>Don't run AHK-Cu and GHK-Cu at full dose together. Combined copper load adds up — stay under about 4mg/day total.</div>
+    </div>
+    <div id="ahk-timeline" class="tab-panel">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 1–4</div><div class="tl-text">Nothing visible. Scalp may feel slightly tight or tingly after topical use.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Month 2–3</div><div class="tl-text">Less shedding reported. Hair feels thicker at the root.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Month 3–6</div><div class="tl-text">Early regrowth and density in thinning areas where follicles are still alive.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Month 6+</div><div class="tl-text">Peak results. Dead follicles (long-term bald areas) will not respond.</div></div></div>
+      </div>
+    </div>
+    <div id="ahk-benefits" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Stimulates hair follicle dermal papilla cells</li>
+        <li>Extends the growth phase of hair</li>
+        <li>Supports thickness and density of existing hair</li>
+        <li>Reduces shedding in some users</li>
+        <li>Supports collagen and skin firmness</li>
+        <li>Antioxidant and anti-inflammatory effects</li>
+        <li>Pairs well with GHK-Cu, minoxidil and microneedling</li>
+        <li>Topical use avoids injection altogether</li>
+      </ul>
+    </div>
+    <div id="ahk-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Scalp redness, itching or irritation (topical)</li>
+        <li>Injection-site redness or stinging</li>
+        <li>Headache or nausea at higher injectable doses</li>
+        <li>Temporary increase in shedding in the first weeks</li>
+        <li>Long-term injectable safety data is limited</li>
+      </ul>
+      <div class="warn-box"><strong>Copper Load</strong>Avoid with Wilson's disease or any copper-metabolism disorder. Keep total copper peptide intake within the daily ceiling.</div>
+    </div>
+    <div id="ahk-vs" class="tab-panel">
+      <div class="section-label">AHK-Cu vs GHK-Cu</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>AHK-Cu</th><th>GHK-Cu</th></tr>
+        <tr><td>Primary Target</td><td>Hair follicles ✓</td><td>Skin, collagen</td></tr>
+        <tr><td>Hair Growth</td><td>Stronger ✓</td><td>Supportive</td></tr>
+        <tr><td>Skin Quality</td><td>Moderate</td><td>Stronger ✓</td></tr>
+        <tr><td>Copper Binding</td><td>Weaker</td><td>Stronger</td></tr>
+        <tr><td>Topical Use</td><td>Common ✓</td><td>Common ✓</td></tr>
+        <tr><td>Human Evidence</td><td>Limited</td><td>Better (topical) ✓</td></tr>
+        <tr><td>Stack</td><td>Often paired</td><td>Often paired</td></tr>
+      </table>
+      <div class="note-box">Verdict: AHK-Cu for hair, GHK-Cu for skin. If the main concern is thinning, AHK-Cu is the more targeted choice.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     3. BPC-157
+═══════════════════════════════════════════════════════ -->
+<div class="card" data-cats="repair" data-name="BPC-157 body protection compound gut tendon healing repair mood">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#1a0d0d;">🛡️</div>
+    <div class="card-title-wrap">
+      <div class="card-name">BPC-157</div>
+      <div class="card-alias">Body Protection Compound — Tissue Repair & Healing</div>
+      <div class="card-tags">
+        <span class="tag green">Repair</span>
+        <span class="tag">Gut Health</span>
+        <span class="tag violet">Mood</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'bpc-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'bpc-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'bpc-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'bpc-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'bpc-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'bpc-vs')">vs TB-500</div>
+    </div>
+    <div id="bpc-overview" class="tab-panel active">
+      <p class="desc">A naturally occurring peptide derived from a protective protein found in the stomach. One of the most comprehensively studied peptides. Works locally — targeting specific injury sites, healing gut lining, repairing nerves, and restoring the gut-brain axis. Also increases GH receptor sensitivity, making CJC/Tesamorelin more effective.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Gastric peptide</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Unapproved (research only)</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">SubQ · morning</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Limited (mostly animal)</div></div>
+      </div>
+    </div>
+    <div id="bpc-dose" class="tab-panel">
+            <table class="dose-table">
+        <tr><th>Phase</th><th>Dose</th><th>Frequency</th></tr>
+        <tr><td>Loading (Wks 1–2)</td><td>500mcg</td><td>Daily</td></tr>
+        <tr><td>Maintenance (Wk 3+)</td><td>250–500mcg</td><td>3x per week</td></tr>
+        <tr><td>Cycle Length</td><td colspan="2">12 weeks on / 4 weeks off</td></tr>
+      </table>
+      <div class="note-box">BPC-157 increases GH receptor sensitivity — take it alongside your Tesamorelin/CJC protocol for amplified results. Morning timing works alongside GHK-Cu.</div>
+    </div>
+    <div id="bpc-timeline" class="tab-panel">
+            <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Days 1–5</div><div class="tl-text">Anti-inflammatory cascade beginning internally. No visible changes yet.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 1–2</div><div class="tl-text">Training recovery faster. DOMS reducing. Joints feeling smoother.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 2–3</div><div class="tl-text">Gut lining repairing. Bloating reduces. Digestion cleaner. Nutrient absorption improving.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 3–4</div><div class="tl-text">Mood stabilising via gut-brain axis. Emotional reactivity dropping. Cognitive clarity improving.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 4–6</div><div class="tl-text">Skin quality improving. Scar softening begins. Facial puffiness reducing.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 6–8</div><div class="tl-text">Full synergy with GH compounds — body recomp visibly accelerates.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 8–12</div><div class="tl-text">Deepest gut repair complete. Scar remodelling visible. Peak tissue quality and mood stability.</div></div></div>
+      </div>
+    </div>
+    <div id="bpc-benefits" class="tab-panel">
+            <ul class="benefit-list">
+        <li>Accelerates muscle fibre repair and recovery</li>
+        <li>Dramatically speeds tendon and ligament healing</li>
+        <li>Reduces joint inflammation and improves synovial quality</li>
+        <li>Supports bone healing and density</li>
+        <li>Promotes peripheral nerve regeneration</li>
+        <li>Repairs gut lining and reduces leaky gut</li>
+        <li>Reduces IBS, IBD, and bloating symptoms</li>
+        <li>Reverses NSAID-caused gut damage</li>
+        <li>Improves nutrient absorption systemically</li>
+        <li>Gut-brain axis repair — mood, anxiety, resilience</li>
+        <li>Dopamine and serotonin pathway modulation</li>
+        <li>Neuroprotection and cognitive clarity</li>
+        <li>Angiogenesis — new blood vessel formation</li>
+        <li>Blood pressure regulation via nitric oxide</li>
+        <li>Increases GH receptor sensitivity</li>
+        <li>Improves insulin sensitivity</li>
+        <li>Reduces cortisol damage systemically</li>
+        <li>Skin healing, wound closure, scar reduction</li>
+      </ul>
+    </div>
+    <div id="bpc-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Nausea or light-headedness after injection (usually mild)</li>
+        <li>Injection-site redness or small bumps</li>
+        <li>Fatigue or drowsiness in some users</li>
+        <li>Temporary changes in appetite or digestion</li>
+        <li>Very little long-term human safety data</li>
+      </ul>
+      <div class="warn-box"><strong>Cancer Caution</strong>BPC-157 promotes new blood vessel growth in animal studies. This is a theoretical concern for anyone with active cancer or a strong cancer history.</div>
+    </div>
+    <div id="bpc-vs" class="tab-panel">
+      <div class="section-label">BPC-157 vs TB-500</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>BPC-157</th><th>TB-500</th></tr>
+        <tr><td>Action</td><td>Local — targets injury site</td><td>Systemic — whole body ✓</td></tr>
+        <tr><td>Tendon / Ligament</td><td>Strong ✓</td><td>Strong</td></tr>
+        <tr><td>Gut Healing</td><td>Strong ✓</td><td>Minimal</td></tr>
+        <tr><td>Hair Regrowth</td><td>Minimal</td><td>Strongest evidence ✓</td></tr>
+        <tr><td>Dosing Frequency</td><td>Daily/3x week</td><td>1–2x week ✓</td></tr>
+        <tr><td>Human Evidence</td><td>Very limited</td><td>Very limited</td></tr>
+        <tr><td>Banned in Sport</td><td>Yes</td><td>Yes</td></tr>
+      </table>
+      <div class="note-box">Verdict: BPC-157 for localised injury and gut, TB-500 for systemic recovery and hair. Run together for local and body-wide coverage.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     4. TB-500
+═══════════════════════════════════════════════════════ -->
+<div class="card" data-cats="repair" data-name="TB-500 thymosin beta-4 recovery hair flexibility muscle systemic">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#0d0d1a;">⚡</div>
+    <div class="card-title-wrap">
+      <div class="card-name">TB-500</div>
+      <div class="card-alias">Thymosin Beta-4 — Performance & Systemic Recovery</div>
+      <div class="card-tags">
+        <span class="tag green">Repair</span>
+        <span class="tag cyan">Hair</span>
+        <span class="tag amber">Performance</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'tb-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'tb-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'tb-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'tb-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'tb-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'tb-vs')">vs BPC-157</div>
+    </div>
+    <div id="tb-overview" class="tab-panel active">
+      <p class="desc">Synthetic version of Thymosin Beta-4, a naturally occurring peptide found in almost every cell. Works systemically — unlike BPC-157 which targets locally, TB-500 remodels tissue body-wide simultaneously. Strongest peptide evidence for hair regrowth. Best run alongside BPC-157 for complete local + systemic repair coverage.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Thymosin peptide</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Unapproved (research only)</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">SubQ · morning</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Limited (mostly animal)</div></div>
+      </div>
+    </div>
+    <div id="tb-dose" class="tab-panel">
+            <table class="dose-table">
+        <tr><th>Phase</th><th>Dose</th><th>Frequency</th></tr>
+        <tr><td>Loading (Wks 1–2)</td><td>2.5mg</td><td>Twice weekly (Mon/Thu)</td></tr>
+        <tr><td>Maintenance (Wk 3+)</td><td>2.5mg</td><td>Once weekly</td></tr>
+        <tr><td>Cycle Length</td><td colspan="2">12 weeks on / 4 weeks off</td></tr>
+        <tr><td>Timing</td><td colspan="2">Morning alongside BPC-157 and GHK-Cu</td></tr>
+      </table>
+    </div>
+    <div id="tb-timeline" class="tab-panel">
+            <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Days 1–5</div><div class="tl-text">Thymosin Beta-4 activating. Internal cellular migration beginning.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 1–2</div><div class="tl-text">Flexibility noticeably improving. Muscle soreness reduces. Tissue pliability increases.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 2–3</div><div class="tl-text">Full-body anti-inflammatory effect measurable. Range of motion better. DOMS minimal.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 3–4</div><div class="tl-text">Vascularity increasing. Muscle definition improving. Blood flow optimised throughout.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 4–6</div><div class="tl-text">Hair growth acceleration begins. Follicles reactivating. Skin elasticity improving.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 8–12</div><div class="tl-text">Hair density measurably thicker. Scar tissue substantially remodelled. Peak tissue quality.</div></div></div>
+      </div>
+    </div>
+    <div id="tb-benefits" class="tab-panel">
+            <ul class="benefit-list">
+        <li>Systemic tissue remodelling body-wide</li>
+        <li>Accelerates muscle fibre regeneration</li>
+        <li>Speeds tendon and ligament healing dramatically</li>
+        <li>Reduces joint and soft tissue inflammation</li>
+        <li>Improves flexibility and range of motion</li>
+        <li>Reduces DOMS significantly</li>
+        <li>Endurance improvement — less cellular fatigue</li>
+        <li>Hair follicle stem cell activation — strongest peptide for hair</li>
+        <li>Reactivates dormant follicles</li>
+        <li>Thicker, denser hair within 8–12 weeks</li>
+        <li>Skin cell regeneration via keratinocyte migration</li>
+        <li>Active scar tissue remodelling</li>
+        <li>Reduces inflammatory water retention</li>
+        <li>Improved vascularity via angiogenesis</li>
+        <li>Cardioprotective and neuroprotective properties</li>
+        <li>Systemic immune modulation</li>
+      </ul>
+    </div>
+    <div id="tb-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Head rush or light-headedness shortly after injection</li>
+        <li>Temporary lethargy or tiredness</li>
+        <li>Injection-site pain, redness or bruising</li>
+        <li>Mild headache</li>
+        <li>Very little long-term human safety data</li>
+      </ul>
+      <div class="warn-box"><strong>Cancer Caution</strong>Thymosin Beta-4 influences cell migration and blood vessel growth. Avoid with active cancer or a strong cancer history. Banned by WADA.</div>
+    </div>
+    <div id="tb-vs" class="tab-panel">
+      <div class="section-label">TB-500 vs BPC-157</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>TB-500</th><th>BPC-157</th></tr>
+        <tr><td>Action</td><td>Systemic — whole body ✓</td><td>Local — targets injury site</td></tr>
+        <tr><td>Tendon / Ligament</td><td>Strong</td><td>Strong ✓</td></tr>
+        <tr><td>Gut Healing</td><td>Minimal</td><td>Strong ✓</td></tr>
+        <tr><td>Hair Regrowth</td><td>Strongest evidence ✓</td><td>Minimal</td></tr>
+        <tr><td>Dosing Frequency</td><td>1–2x week ✓</td><td>Daily/3x week</td></tr>
+        <tr><td>Human Evidence</td><td>Very limited</td><td>Very limited</td></tr>
+        <tr><td>Banned in Sport</td><td>Yes</td><td>Yes</td></tr>
+      </table>
+      <div class="note-box">Verdict: TB-500 for body-wide recovery and hair, BPC-157 for local injury and gut. They are complementary, not competing.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Wolverine Stack (BPC-157 + TB-500) ═══ -->
+<div class="card" data-cats="repair" data-name="Wolverine stack BPC-157 TB-500 blend injury tendon recovery healing">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#1a0d0d;">🐺</div>
+    <div class="card-title-wrap">
+      <div class="card-name">Wolverine Stack (BPC-157 + TB-500)</div>
+      <div class="card-alias">Blended Repair Stack — Local + Systemic Healing in One Pen</div>
+      <div class="card-tags">
+        <span class="tag green">Repair</span>
+        <span class="tag amber">Injury</span>
+        <span class="tag ">Blend</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'wolf-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'wolf-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'wolf-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'wolf-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'wolf-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'wolf-vs')">vs BPC + TB Separate</div>
+    </div>
+    <div id="wolf-overview" class="tab-panel active">
+      <p class="desc">A single pen blending BPC-157 and TB-500, usually in a 1:1 ratio (for example 10mg + 10mg in a 20mg pen). BPC-157 works locally at injury sites and in the gut. TB-500 works systemically, remodelling tissue body-wide. Combining them in one pen means one injection covers both, at the cost of being able to adjust each compound separately.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Peptide blend (BPC-157 + TB-500)</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Unapproved (research only)</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">SubQ · morning</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Limited (mostly animal, per component)</div></div>
+      </div>
+    </div>
+    <div id="wolf-dose" class="tab-panel">
+      <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Pen Spec</td><td>1:1 blend — e.g. 10mg BPC-157 + 10mg TB-500</td></tr>
+        <tr><td>Loading (Wks 1–2)</td><td>Daily, small dose of the blend — check the pen concentration so each compound lands at roughly 250–500mcg</td></tr>
+        <tr><td>Maintenance (Wk 3+)</td><td>3–5x per week at the same dose</td></tr>
+        <tr><td>Cycle Length</td><td>8–12 weeks on / 4 weeks off</td></tr>
+        <tr><td>Injection</td><td>Subcutaneous — near the injury site if targeting one area</td></tr>
+        <tr><td>Timing</td><td>Morning, alongside GHK-Cu if used</td></tr>
+      </table>
+      <div class="note-box">With a 1:1 blend, TB-500 is dosed lower and more often than the standalone loading protocol (2.5mg twice weekly). If you want the full standalone TB-500 dose, run the compounds separately.</div>
+      <div class="warn-box"><strong>Check The Maths</strong>Dose is set by the pen concentration and what you draw. Work out mcg per compound before injecting, don't just count units.</div>
+    </div>
+    <div id="wolf-timeline" class="tab-panel">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 1</div><div class="tl-text">Reduced background soreness and stiffness. Sleep and recovery between sessions may improve.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 2–3</div><div class="tl-text">Local injury pain easing. Tendon and joint comfort improving under load.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 4–6</div><div class="tl-text">Noticeable recovery on chronic niggles. Gut comfort improving if that was an issue.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 8–12</div><div class="tl-text">Peak benefit. Structural improvement in tendon and joint injuries takes longer than symptom relief.</div></div></div>
+      </div>
+    </div>
+    <div id="wolf-benefits" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Local injury repair from BPC-157 — tendon, ligament, muscle</li>
+        <li>Systemic recovery from TB-500 — body-wide remodelling</li>
+        <li>Faster recovery between training sessions</li>
+        <li>Reduced joint and tendon pain</li>
+        <li>Gut lining support (BPC-157 component)</li>
+        <li>Supports nerve repair (animal data)</li>
+        <li>Reduces inflammation at injury sites</li>
+        <li>Supports new blood vessel formation for healing</li>
+        <li>Hair regrowth support (TB-500 component)</li>
+        <li>One pen, one injection — simpler protocol</li>
+        <li>Cost-effective versus buying two pens</li>
+        <li>Pairs well with GHK-Cu and CJC/Tesamorelin</li>
+      </ul>
+    </div>
+    <div id="wolf-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Nausea or light-headedness after injection (BPC component)</li>
+        <li>Head rush or lethargy after injection (TB-500 component)</li>
+        <li>Injection-site redness, pain or bruising</li>
+        <li>Fatigue or drowsiness in some users</li>
+        <li>Temporary changes in appetite or digestion</li>
+        <li>Very little long-term human safety data for either compound</li>
+      </ul>
+      <div class="warn-box"><strong>Cancer Caution</strong>Both compounds influence blood vessel growth and cell migration. Avoid with active cancer or a strong cancer history. Both are banned in sport.</div>
+    </div>
+    <div id="wolf-vs" class="tab-panel">
+      <div class="section-label">Wolverine Blend vs BPC + TB Separate</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>Wolverine Blend</th><th>BPC + TB Separate</th></tr>
+        <tr><td>Convenience</td><td>One pen, one injection ✓</td><td>Two pens, two injections</td></tr>
+        <tr><td>Dose Flexibility</td><td>Fixed 1:1 ratio</td><td>Fully adjustable ✓</td></tr>
+        <tr><td>TB-500 Dose</td><td>Lower, more frequent</td><td>Standard loading possible ✓</td></tr>
+        <tr><td>Cost</td><td>Lower ✓</td><td>Higher</td></tr>
+        <tr><td>Injection Count</td><td>Fewer ✓</td><td>More</td></tr>
+        <tr><td>Targeted Use</td><td>Good</td><td>Better ✓</td></tr>
+        <tr><td>Best For</td><td>Simplicity and general recovery</td><td>Serious injury or fine-tuning</td></tr>
+      </table>
+      <div class="note-box">Verdict: The blend is easier and cheaper, which suits most people. Separate pens suit serious injuries where you want full control of each dose.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ KPV ═══ -->
+<div class="card" data-cats="repair" data-name="KPV anti-inflammatory gut colitis IBD skin eczema acne alpha-MSH tripeptide">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#0d1a1f;">🛡️</div>
+    <div class="card-title-wrap">
+      <div class="card-name">KPV</div>
+      <div class="card-alias">Alpha-MSH Fragment — Anti-Inflammatory & Gut Support</div>
+      <div class="card-tags">
+        <span class="tag green">Repair</span>
+        <span class="tag amber">Anti-inflammatory</span>
+        <span class="tag cyan">Gut</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'kpv-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'kpv-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'kpv-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'kpv-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'kpv-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'kpv-vs')">vs BPC-157</div>
+    </div>
+    <div id="kpv-overview" class="tab-panel active">
+      <p class="desc">A three-amino-acid fragment (lysine-proline-valine) from the end of alpha-MSH. It keeps the anti-inflammatory activity of alpha-MSH without the pigmentation effect. In lab and animal work it reduces inflammatory signalling by blocking NF-kB, and in colitis models it calms gut inflammation. It can be absorbed orally through gut transporters, which is why capsules exist. Human trial data is minimal.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Alpha-MSH fragment (tripeptide)</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Unapproved (research only)</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">Oral or SubQ · morning</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Preclinical only</div></div>
+      </div>
+    </div>
+    <div id="kpv-dose" class="tab-panel">
+      <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Oral</td><td>Anecdotal: ~500mcg–1mg daily, capsule form for gut targeting</td></tr>
+        <tr><td>Injectable</td><td>Anecdotal: ~200–500mcg SubQ daily</td></tr>
+        <tr><td>Topical</td><td>Cream or serum for skin inflammation, as directed</td></tr>
+        <tr><td>Timing</td><td>Morning; oral away from heavy meals</td></tr>
+        <tr><td>Cycle</td><td>4–8 weeks on, then reassess</td></tr>
+        <tr><td>Pair With</td><td>BPC-157 for gut repair — KPV calms inflammation, BPC rebuilds the lining</td></tr>
+      </table>
+      <div class="warn-box"><strong>No Validated Dose</strong>There are no human dosing trials. Numbers online are anecdotal. Gut disease should be managed by a clinician, not self-treated.</div>
+    </div>
+    <div id="kpv-timeline" class="tab-panel">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 1–2</div><div class="tl-text">Little noticeable change. Effects are on inflammation, not a stimulus.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 2–4</div><div class="tl-text">Digestive comfort and bloating may improve. Skin redness may settle.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 4–8</div><div class="tl-text">Fuller effect on inflammatory gut or skin symptoms if it is going to work.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">After Cycle</div><div class="tl-text">Reassess. If symptoms return, discuss with a clinician rather than extending open-endedly.</div></div></div>
+      </div>
+    </div>
+    <div id="kpv-benefits" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Reduces inflammatory signalling (NF-kB inhibition)</li>
+        <li>Calms gut inflammation in animal colitis models</li>
+        <li>Supports gut lining when paired with BPC-157</li>
+        <li>May help inflammatory skin conditions (eczema, acne, redness)</li>
+        <li>No pigmentation effect unlike full alpha-MSH analogues</li>
+        <li>Oral absorption via gut peptide transporters</li>
+        <li>Small molecule, easy to take orally</li>
+        <li>Antimicrobial activity reported in lab studies</li>
+      </ul>
+    </div>
+    <div id="kpv-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Mostly well tolerated in animal work</li>
+        <li>Injection-site redness or irritation</li>
+        <li>Mild stomach upset when taken orally</li>
+        <li>Headache or fatigue (anecdotal)</li>
+        <li>Unknown long-term human effects</li>
+      </ul>
+      <div class="warn-box"><strong>Limited Data</strong>Inflammatory bowel disease can be serious. Don't use KPV in place of medical treatment, and tell your gastroenterologist if you try it.</div>
+    </div>
+    <div id="kpv-vs" class="tab-panel">
+      <div class="section-label">KPV vs BPC-157</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>KPV</th><th>BPC-157</th></tr>
+        <tr><td>Primary Action</td><td>Reduces inflammation ✓</td><td>Heals and rebuilds tissue ✓</td></tr>
+        <tr><td>Gut Support</td><td>Calms inflammation</td><td>Repairs lining</td></tr>
+        <tr><td>Skin Support</td><td>Anti-inflammatory ✓</td><td>Minimal</td></tr>
+        <tr><td>Injury / Tendon</td><td>Minimal</td><td>Strong ✓</td></tr>
+        <tr><td>Oral Use</td><td>Works orally ✓</td><td>Oral versions exist, weaker</td></tr>
+        <tr><td>Human Evidence</td><td>Preclinical</td><td>Very limited</td></tr>
+        <tr><td>Stack</td><td>Pairs with BPC</td><td>Pairs with KPV</td></tr>
+      </table>
+      <div class="note-box">Verdict: KPV puts out the inflammation, BPC-157 rebuilds the damage. They are most useful together for gut issues.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     5. MOTS-C
+═══════════════════════════════════════════════════════ -->
+<div class="card" data-cats="metabolic" data-name="MOTS-C mitochondria AMPK fat oxidation energy insulin metabolic">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#0d1a0d;">⚡</div>
+    <div class="card-title-wrap">
+      <div class="card-name">MOTS-C</div>
+      <div class="card-alias">Mitochondrial Derived Peptide — Cellular Energy & Metabolism</div>
+      <div class="card-tags">
+        <span class="tag amber">Metabolic</span>
+        <span class="tag green">Fat Loss</span>
+        <span class="tag">Longevity</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'mots-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'mots-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'mots-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'mots-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'mots-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'mots-vs')">vs 5-Amino-1MQ</div>
+    </div>
+    <div id="mots-overview" class="tab-panel active">
+      <p class="desc">A mitochondrial-derived peptide naturally produced inside the body's own cells. Activates AMPK — the body's master energy regulator. Drives fat oxidation, improves metabolic efficiency, and supports cellular energy production. Considered one of the most exciting longevity compounds currently in research. Still in Phase 2a clinical trials — human dosing standards still emerging.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Mitochondrial peptide</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Unapproved (early clinical trials)</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">SubQ · fasted morning</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Early (Phase 1/2a, mostly animal)</div></div>
+      </div>
+    </div>
+    <div id="mots-dose" class="tab-panel">
+            <table class="dose-table">
+        <tr><th>Protocol</th><th>Dose</th><th>Frequency</th></tr>
+        <tr><td>Conservative</td><td>5mg</td><td>Every 5–7 days</td></tr>
+        <tr><td>Moderate</td><td>5mg</td><td>Every 4 days</td></tr>
+        <tr><td>Aggressive</td><td>5mg</td><td>Twice weekly</td></tr>
+        <tr><td>High Pulse</td><td>10mg</td><td>Once weekly</td></tr>
+        <tr><td>Alternative</td><td>1mg</td><td>Daily (continuous low-level)</td></tr>
+        <tr><td>Timing</td><td colspan="2">Morning, fasted — pre-training ideal</td></tr>
+        <tr><td>Cycle</td><td colspan="2">12 weeks on / 4 weeks off</td></tr>
+      </table>
+      <div class="note-box">Fasted state is what matters — AMPK activation is most effective when cellular energy is low. Eating after injection is fine — no waiting window required post-dose.</div>
+    </div>
+    <div id="mots-timeline" class="tab-panel">
+            <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Days 1–7</div><div class="tl-text">Invisible internally — AMPK pathway being consistently activated, mitochondrial signalling building.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 2–3</div><div class="tl-text">Training endurance improving. Last sets more sustainable. Padel stamina better in second half.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 3–4</div><div class="tl-text">Fasted energy levels more stable. Mornings cleaner. Sustained focus during admin work improving.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 4–6</div><div class="tl-text">Fat oxidation noticeably shifting. Body leaning out despite eating well. Inflammation reducing.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 6–8</div><div class="tl-text">Full compounding with CJC/Tesamorelin. Body recomp visibly accelerating. Stress resilience improving.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 8–12</div><div class="tl-text">Peak mitochondrial efficiency. Permanent increase in mitochondria per cell. Full metabolic optimisation.</div></div></div>
+      </div>
+    </div>
+    <div id="mots-benefits" class="tab-panel">
+            <ul class="benefit-list">
+        <li>Activates AMPK — body's master energy switch</li>
+        <li>Accelerates fat burning — shifts to fat as primary fuel</li>
+        <li>Improves insulin sensitivity significantly</li>
+        <li>Boosts exercise performance and endurance</li>
+        <li>Mitochondrial biogenesis — more mitochondria per cell permanently</li>
+        <li>Sustained mental energy without stimulants</li>
+        <li>Reduces brain fog — cleaner cognitive energy</li>
+        <li>Stress resilience via inflammatory cytokine reduction</li>
+        <li>Metabolic flexibility — efficient fuel switching</li>
+        <li>Muscle preservation during fat loss</li>
+        <li>Supports healthy ageing pathways</li>
+        <li>Anti-inflammatory systemically</li>
+        <li>Improved body composition over time</li>
+      </ul>
+    </div>
+    <div id="mots-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Injection-site redness or soreness</li>
+        <li>Fatigue or low energy in the first days of use</li>
+        <li>Dizziness or light-headedness when injected fasted</li>
+        <li>Stomach upset or nausea in some users</li>
+        <li>Sleep disruption if dosed late in the day</li>
+        <li>Long-term human safety data not yet available</li>
+      </ul>
+      <div class="warn-box"><strong>Fasted Dosing</strong>Fasted dosing can cause dizziness in people who are prone to low blood sugar. Anyone on diabetes medication should not use this without medical supervision.</div>
+    </div>
+    <div id="mots-vs" class="tab-panel">
+      <div class="section-label">MOTS-C vs 5-Amino-1MQ</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>MOTS-C</th><th>5-Amino-1MQ</th></tr>
+        <tr><td>Mechanism</td><td>AMPK activation</td><td>NNMT inhibition</td></tr>
+        <tr><td>Route</td><td>SubQ injection</td><td>Oral / injectable</td></tr>
+        <tr><td>Fat Loss</td><td>Moderate</td><td>Moderate (animal data)</td></tr>
+        <tr><td>Endurance / Energy</td><td>Stronger ✓</td><td>Minimal</td></tr>
+        <tr><td>Human Data</td><td>Early trials ✓</td><td>Almost none</td></tr>
+        <tr><td>Cost</td><td>Higher</td><td>Lower</td></tr>
+        <tr><td>Stackable</td><td>Yes — with 5-Amino</td><td>Yes — with MOTS-C</td></tr>
+      </table>
+      <div class="note-box">Verdict: MOTS-C has more human data and a stronger energy and endurance effect. 5-Amino-1MQ is cheaper but much less proven.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     6. TESAMORELIN
+═══════════════════════════════════════════════════════ -->
+<div class="card" data-cats="growth metabolic cognitive" data-name="Tesamorelin growth hormone visceral fat cognitive memory IGF-1 FDA">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#1a1a0d;">🧠</div>
+    <div class="card-title-wrap">
+      <div class="card-name">Tesamorelin</div>
+      <div class="card-alias">FDA-Approved GHRH Analogue — Growth Hormone Optimisation</div>
+      <div class="card-tags">
+        <span class="tag green">FDA Approved</span>
+        <span class="tag">Growth Hormone</span>
+        <span class="tag violet">Cognitive</span>
+        <span class="tag amber">Fat Loss</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'tes-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'tes-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'tes-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'tes-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'tes-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'tes-vs')">vs CJC</div>
+    </div>
+    <div id="tes-overview" class="tab-panel active">
+      <p class="desc">FDA-approved GHRH analogue — the only clinically validated growth hormone releasing compound with robust human trial data. Primary benefit is visceral fat reduction — clinically proven. Secondary benefit is cognitive performance — improved verbal memory and executive function documented in trials. Cleaner side effect profile than CJC/Ipamorelin. Ideal phase 2 after CJC cycle completes.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">GHRH analogue</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value green">FDA approved (HIV lipodystrophy) · not UK-licensed</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">SubQ · pre-bed, 2hr fast</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Strong (Phase 3 human trials)</div></div>
+      </div>
+    </div>
+    <div id="tes-dose" class="tab-panel">
+            <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Standard Dose</td><td>1mg daily</td></tr>
+        <tr><td>Upper Dose</td><td>2mg daily</td></tr>
+        <tr><td>Timing</td><td>Before bed — same rules as CJC (2hr fast before, 30min after)</td></tr>
+        <tr><td>Frequency</td><td>Daily</td></tr>
+        <tr><td>Cycle</td><td>3–6 months on / 1–2 months off</td></tr>
+        <tr><td>Pair With</td><td>Ipamorelin for amplified muscle growth — GHRH + GHRP combo</td></tr>
+      </table>
+      <div class="note-box">Run Tesamorelin + Ipamorelin together if muscle growth is priority alongside fat loss. Tesamorelin = superior GHRH to CJC No DAC. Ipamorelin remains the best GHRP to pair with any GHRH.</div>
+    </div>
+    <div id="tes-timeline" class="tab-panel">
+            <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 1–2</div><div class="tl-text">Sleep quality improving. GH pulse established. Energy levels improving.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 3–4</div><div class="tl-text">Cognitive sharpness beginning. Faster processing. Cleaner decision making under pressure.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 4–6</div><div class="tl-text">Visceral fat reduction beginning. Waistline tightening. Lipid profile improving.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 6–10</div><div class="tl-text">Verbal memory and executive function clearly improved. Body composition shifting visibly.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 10–16</div><div class="tl-text">Peak results. Significant visceral fat reduction. Cognitive performance at highest level. Lean mass preserved.</div></div></div>
+      </div>
+    </div>
+    <div id="tes-benefits" class="tab-panel">
+            <ul class="benefit-list">
+        <li>Clinically proven visceral fat reduction — primary benefit</li>
+        <li>Reduced waist circumference — avg 2–3cm in trials</li>
+        <li>Natural GH release via pituitary stimulation</li>
+        <li>IGF-1 elevation — growth, repair, longevity</li>
+        <li>Improved body composition — better fat-to-muscle ratio</li>
+        <li>Lean muscle preservation during fat loss</li>
+        <li>Reduces upper back and neck fat</li>
+        <li>Reduces liver fat</li>
+        <li>Improves cholesterol and triglycerides</li>
+        <li>Clinically proven verbal memory improvement</li>
+        <li>Executive function and processing speed enhancement</li>
+        <li>Brain volume preservation via IGF-1</li>
+        <li>Improved insulin sensitivity</li>
+        <li>Deeper sleep — same mechanism as CJC</li>
+        <li>Skin quality improvement via IGF-1</li>
+        <li>Cardioprotective properties</li>
+      </ul>
+    </div>
+    <div id="tes-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Injection-site reactions — redness, itching, swelling</li>
+        <li>Joint pain and muscle aches</li>
+        <li>Hand or foot swelling (fluid retention)</li>
+        <li>Numbness or tingling in hands</li>
+        <li>Raised IGF-1 and blood glucose — monitor if pre-diabetic</li>
+        <li>Headache or flushing in some users</li>
+      </ul>
+      <div class="warn-box"><strong>Cancer Caution</strong>Tesamorelin raises IGF-1. Avoid with active cancer or a strong cancer history, and with a damaged pituitary gland. Because it is a prescription drug in the US, it should be used under medical supervision.</div>
+    </div>
+    <div id="tes-vs" class="tab-panel">
+            <div class="section-label">Tesamorelin vs CJC-1295 + Ipamorelin</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>CJC + Ipa</th><th>Tesamorelin</th></tr>
+        <tr><td>Muscle Growth</td><td>Strong ✓</td><td>Moderate</td></tr>
+        <tr><td>Visceral Fat</td><td>Indirect</td><td>Clinically proven ✓</td></tr>
+        <tr><td>Cognition</td><td>Indirect</td><td>Clinically proven ✓</td></tr>
+        <tr><td>Side Effects</td><td>More acne/water</td><td>Cleaner ✓</td></tr>
+        <tr><td>FDA Status</td><td>Research only</td><td>FDA Approved ✓</td></tr>
+        <tr><td>Pens</td><td>One blended pen</td><td>One pen</td></tr>
+        <tr><td>Appetite</td><td>Increases ✓</td><td>Neutral</td></tr>
+      </table>
+      <div class="note-box">Verdict: CJC for building phase. Tesamorelin for phase 2 — fat loss, cognition, cleaner protocol. Pair Tesamorelin + Ipamorelin for best of both.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     7. RETATRUTIDE (R3TA)
+═══════════════════════════════════════════════════════ -->
+<div class="card" data-cats="metabolic" data-name="Retatrutide R3TA GLP-1 GIP glucagon fat loss weight metabolic">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#1a0d1a;">🔥</div>
+    <div class="card-title-wrap">
+      <div class="card-name">Retatrutide (R3TA)</div>
+      <div class="card-alias">Triple Receptor Agonist — Advanced Metabolic Support</div>
+      <div class="card-tags">
+        <span class="tag amber">Fat Loss</span>
+        <span class="tag">Metabolic</span>
+        <span class="tag red">Advanced</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'ret-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'ret-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'ret-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'ret-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'ret-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'ret-vs')">vs Semaglutide / Tirzepatide</div>
+    </div>
+    <div id="ret-overview" class="tab-panel active">
+      <p class="desc">The most potent fat loss compound currently in clinical trials. Triple receptor action — GLP-1 + GIP + Glucagon — makes it uniquely powerful. The glucagon receptor component raises metabolic rate while suppressing appetite, meaning fat is lost through both suppression AND metabolic elevation simultaneously. No weight loss plateau documented at 48 weeks. Not suitable when muscle growth is primary goal — appetite suppression fights caloric surplus directly.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">GLP-1 / GIP / Glucagon agonist</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Unapproved (Phase 3 trials)</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">SubQ · once weekly</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Strong (Phase 2 + Phase 3 data)</div></div>
+      </div>
+    </div>
+    <div id="ret-dose" class="tab-panel">
+            <table class="dose-table">
+        <tr><th>Phase</th><th>Dose</th><th>Frequency</th></tr>
+        <tr><td>Start dose</td><td>0.5mg</td><td>Weekly — titrate slowly</td></tr>
+        <tr><td>Standard</td><td>1–2mg</td><td>Weekly</td></tr>
+        <tr><td>Upper range</td><td>4–8mg</td><td>Weekly (trial doses)</td></tr>
+        <tr><td>Microdose</td><td>0.1–0.25mg</td><td>Weekly — less appetite suppression</td></tr>
+      </table>
+      <div class="warn-box"><strong>Important</strong>Protein and training are non-negotiable on Reta. Muscle loss is a real risk without deliberate high protein intake (2g/kg minimum) and resistance training throughout.</div>
+    </div>
+    <div id="ret-timeline" class="tab-panel">
+            <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Days 3–7</div><div class="tl-text">Appetite suppression begins. Food noise (obsessive food thoughts) reducing significantly.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 2–4</div><div class="tl-text">Reward pathway modulation — reduced dopamine-driven cravings. Impulse control improving.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 4–8</div><div class="tl-text">Visceral fat reduction visible. Blood sugar stabilising. Triglycerides dropping.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 8–16</div><div class="tl-text">Significant body weight reduction. Waist circumference dramatically reduced. Lipid profile optimised.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 16–48</div><div class="tl-text">No plateau — continued fat loss. Cardiovascular markers improving. Anti-inflammatory effect compounding.</div></div></div>
+      </div>
+    </div>
+    <div id="ret-benefits" class="tab-panel">
+            <ul class="benefit-list">
+        <li>Most powerful fat loss compound in research — up to 24.2% body weight</li>
+        <li>No weight loss plateau at 48 weeks</li>
+        <li>Targets visceral fat aggressively</li>
+        <li>Dramatically reduces waist circumference</li>
+        <li>Raises basal metabolic rate via glucagon receptor — unique advantage</li>
+        <li>Blood sugar regulation via GLP-1</li>
+        <li>Improved insulin sensitivity</li>
+        <li>Triglyceride and cholesterol improvement</li>
+        <li>Reduces liver fat</li>
+        <li>Blood pressure reduction</li>
+        <li>Cardioprotective via GLP-1 receptor</li>
+        <li>Reduces food cravings and obsessive food thoughts</li>
+        <li>Preserves lean muscle when protein/training maintained</li>
+        <li>Reward pathway modulation — potential benefit for compulsive behaviours</li>
+        <li>Systemic anti-inflammatory</li>
+      </ul>
+    </div>
+    <div id="ret-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Nausea — common early, especially titrating up</li>
+        <li>Vomiting — less common, dose-dependent</li>
+        <li>Diarrhoea or constipation</li>
+        <li>Extreme appetite suppression — hitting protein targets becomes difficult</li>
+        <li>Muscle loss risk — requires training and 2g/kg protein daily</li>
+        <li>Heart rate elevation — glucagon receptor effect</li>
+        <li>Injection site reactions — rotate sites</li>
+        <li>Gallbladder and pancreas problems reported with this drug class</li>
+      </ul>
+      <div class="warn-box"><strong>Not Suitable For Growth Phase</strong>Appetite suppression directly fights the caloric surplus needed for muscle gain. Avoid with a personal or family history of medullary thyroid cancer, pancreatitis or gallbladder disease.</div>
+    </div>
+    <div id="ret-vs" class="tab-panel">
+      <div class="section-label">Retatrutide vs Sema / Tirz</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>Retatrutide</th><th>Sema / Tirz</th></tr>
+        <tr><td>Receptors</td><td>GLP-1 + GIP + Glucagon ✓</td><td>GLP-1 (sema) · GLP-1 + GIP (tirz)</td></tr>
+        <tr><td>Weight Loss in Trials</td><td>Up to 24.2% (48 wks) ✓</td><td>~15% sema · ~20% tirz</td></tr>
+        <tr><td>Metabolic Rate</td><td>Raised (glucagon) ✓</td><td>Not raised</td></tr>
+        <tr><td>Regulatory Status</td><td>Unapproved</td><td>Approved ✓</td></tr>
+        <tr><td>Safety Data</td><td>Less long-term data</td><td>Years of data ✓</td></tr>
+        <tr><td>Heart Rate</td><td>Higher</td><td>Lower ✓</td></tr>
+        <tr><td>Supply Quality</td><td>Grey market only</td><td>Pharmacy-grade ✓</td></tr>
+      </table>
+      <div class="note-box">Verdict: Retatrutide shows the strongest trial results, but semaglutide and tirzepatide are approved, regulated and far better understood. Anyone considering weight-loss medication should go through a prescriber.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     8. SELANK
+═══════════════════════════════════════════════════════ -->
+<div class="card" data-cats="cognitive" data-name="Selank anxiety mood stress cognitive nasal spray calm focus">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#0d1a1a;">🧘</div>
+    <div class="card-title-wrap">
+      <div class="card-name">Selank</div>
+      <div class="card-alias">Anxiolytic Peptide — Mood & Stress Support</div>
+      <div class="card-tags">
+        <span class="tag violet">Cognitive</span>
+        <span class="tag">Anxiety</span>
+        <span class="tag cyan">Mood</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'sel-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'sel-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'sel-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'sel-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'sel-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'sel-vs')">vs Semax</div>
+    </div>
+    <div id="sel-overview" class="tab-panel active">
+      <p class="desc">Russian-developed anxiolytic peptide. Works subtly — not a stimulant. Reduces background anxiety, quietens mental noise, and supports sustained focus. Effects are easily missed if expecting a dramatic hit. Best assessed by output — did you work for 2 hours without distraction? That's Selank working. NA (nasal) version preferred for bioavailability.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Anxiolytic peptide</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Approved in Russia only · unapproved elsewhere</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">Nasal spray · morning</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Limited (small Russian studies)</div></div>
+      </div>
+    </div>
+    <div id="sel-dose" class="tab-panel">
+            <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Per Spray</td><td>200mcg</td></tr>
+        <tr><td>Starting Dose</td><td>600mcg (3 sprays daily)</td></tr>
+        <tr><td>Optimal Dose</td><td>800–1000mcg (4–5 sprays)</td></tr>
+        <tr><td>Timing</td><td>Morning or before cognitively demanding work</td></tr>
+        <tr><td>Technique</td><td>Head slightly forward, spray, hold 10–15 seconds — do NOT tilt head back</td></tr>
+        <tr><td>Bottle Size</td><td>10mg per bottle</td></tr>
+      </table>
+      <div class="warn-box"><strong>Technique Critical</strong>Tilting head back causes compound to run down throat — most of the dose is wasted. Head forward, hold for 10–15 seconds after spraying.</div>
+    </div>
+    <div id="sel-timeline" class="tab-panel">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Day 1–3</div><div class="tl-text">Mostly nothing obvious. Effects are subtle.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 1–2</div><div class="tl-text">Slightly calmer baseline; less background mental noise.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 2–4</div><div class="tl-text">More consistent focus on demanding tasks; stress feels less sticky.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 4+</div><div class="tl-text">Settled effect. Judge by output, not sensation.</div></div></div>
+      </div>
+    </div>
+    <div id="sel-benefits" class="tab-panel">
+            <ul class="benefit-list">
+        <li>Reduces background anxiety and mental noise</li>
+        <li>Promotes calmness without sedation</li>
+        <li>Improves sustained focus and task engagement</li>
+        <li>Supports emotional stability and wellbeing</li>
+        <li>Enhances mood quality subtly</li>
+        <li>Improves sleep quality via anxiety reduction</li>
+        <li>Memory consolidation support</li>
+        <li>Stress resilience improvement</li>
+      </ul>
+    </div>
+    <div id="sel-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Nasal irritation or dryness</li>
+        <li>Mild drowsiness or fatigue</li>
+        <li>Headache</li>
+        <li>Throat drip if sprayed with the head tilted back</li>
+        <li>Mood effects are subtle — rarely, some feel flat or low</li>
+        <li>Limited long-term safety data</li>
+      </ul>
+      <div class="warn-box"><strong>Subtle Compound</strong>Effects are mild and easily over-attributed. Don't rely on it to treat anxiety disorders or depression — see a clinician for those.</div>
+    </div>
+    <div id="sel-vs" class="tab-panel">
+      <div class="section-label">Selank vs Semax</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>Selank</th><th>Semax</th></tr>
+        <tr><td>Primary Effect</td><td>Calm, anxiety reduction ✓</td><td>Focus, memory</td></tr>
+        <tr><td>Mechanism</td><td>Anxiolytic / GABA modulation</td><td>BDNF upregulation</td></tr>
+        <tr><td>Stimulating</td><td>No — calming ✓</td><td>Mild stimulation</td></tr>
+        <tr><td>Best Timing</td><td>Morning or stressful days</td><td>Morning, before work</td></tr>
+        <tr><td>Side Effects</td><td>Drowsiness</td><td>Irritability / insomnia if late</td></tr>
+        <tr><td>Evidence</td><td>Limited</td><td>Limited, slightly more</td></tr>
+        <tr><td>Stack</td><td>Often paired with Semax</td><td>Often paired with Selank</td></tr>
+      </table>
+      <div class="note-box">Verdict: Selank to calm the mind, Semax to sharpen it. They are most often used together, one for calm and one for focus.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     9. SEMAX (NA)
+═══════════════════════════════════════════════════════ -->
+<div class="card" data-cats="cognitive" data-name="Semax cognitive focus memory BDNF brain nasal spray nootropic">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#1a0d1a;">🧠</div>
+    <div class="card-title-wrap">
+      <div class="card-name">Semax (NA)</div>
+      <div class="card-alias">Nootropic Peptide — Focus & Cognitive Enhancement</div>
+      <div class="card-tags">
+        <span class="tag violet">Cognitive</span>
+        <span class="tag">BDNF</span>
+        <span class="tag cyan">Focus</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'sem-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'sem-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'sem-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'sem-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'sem-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'sem-vs')">vs Selank</div>
+    </div>
+    <div id="sem-overview" class="tab-panel active">
+      <p class="desc">Russian-developed nootropic peptide. Upregulates BDNF (Brain-Derived Neurotrophic Factor) — the brain's growth factor. Improves focus, memory, and learning. Like Selank, effects are subtle and cognitive — not stimulant-like. Best assessed by work output not sensation. NA-Semax Amidate is the stronger, more bioavailable version.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Nootropic peptide</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Approved in Russia only · unapproved elsewhere</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">Nasal spray · morning</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Limited (small Russian studies)</div></div>
+      </div>
+    </div>
+    <div id="sem-dose" class="tab-panel">
+            <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Per Spray</td><td>200mcg</td></tr>
+        <tr><td>Starting Dose</td><td>600mcg (3 sprays)</td></tr>
+        <tr><td>Optimal Dose</td><td>800–1600mcg — higher end produces noticeable cognitive effect</td></tr>
+        <tr><td>Timing</td><td>Morning, before cognitively demanding work</td></tr>
+        <tr><td>Technique</td><td>Head slightly forward, spray, hold 10–15 seconds</td></tr>
+        <tr><td>Bottle</td><td>10mg per bottle</td></tr>
+      </table>
+    </div>
+    <div id="sem-timeline" class="tab-panel">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Day 1–3</div><div class="tl-text">Little noticeable effect. Cognitive changes are quiet.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 1–2</div><div class="tl-text">Slightly better focus and mental clarity in the morning.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 2–4</div><div class="tl-text">Sharper learning and recall on cognitively heavy days.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 4+</div><div class="tl-text">Settled effect. Judge by work output.</div></div></div>
+      </div>
+    </div>
+    <div id="sem-benefits" class="tab-panel">
+            <ul class="benefit-list">
+        <li>BDNF upregulation — brain's primary growth and repair factor</li>
+        <li>Improves focus and sustained attention</li>
+        <li>Memory formation and retention</li>
+        <li>Faster cognitive processing speed</li>
+        <li>Reduces stress and anxiety</li>
+        <li>Enhances overall brain function</li>
+        <li>Neuroprotective properties</li>
+        <li>Supports learning and skill acquisition</li>
+      </ul>
+    </div>
+    <div id="sem-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Nasal irritation or dryness</li>
+        <li>Headache</li>
+        <li>Irritability or over-stimulation at higher doses</li>
+        <li>Insomnia if dosed late in the day</li>
+        <li>Occasional anxiety or restlessness</li>
+        <li>Limited long-term safety data</li>
+      </ul>
+      <div class="warn-box"><strong>Dose Timing</strong>Take early in the day. Late doses can disrupt sleep. Anyone with a history of mania or psychosis should avoid stimulating nootropics.</div>
+    </div>
+    <div id="sem-vs" class="tab-panel">
+      <div class="section-label">Semax vs Selank</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>Semax</th><th>Selank</th></tr>
+        <tr><td>Primary Effect</td><td>Focus, memory ✓</td><td>Calm, anxiety reduction</td></tr>
+        <tr><td>Mechanism</td><td>BDNF upregulation</td><td>Anxiolytic / GABA modulation</td></tr>
+        <tr><td>Stimulating</td><td>Mildly</td><td>No — calming</td></tr>
+        <tr><td>Best Timing</td><td>Morning, before work</td><td>Morning or stressful days</td></tr>
+        <tr><td>Side Effects</td><td>Irritability / insomnia if late</td><td>Drowsiness</td></tr>
+        <tr><td>Evidence</td><td>Limited, slightly more</td><td>Limited</td></tr>
+        <tr><td>Stack</td><td>Often paired with Selank</td><td>Often paired with Semax</td></tr>
+      </table>
+      <div class="note-box">Verdict: Semax for focus and learning, Selank for calm. Combine them if you want both effects.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     10. PT-141
+═══════════════════════════════════════════════════════ -->
+<div class="card" data-cats="sexual" data-name="PT-141 bremelanotide sexual arousal libido PIED erectile">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#1a0a0a;">❤️</div>
+    <div class="card-title-wrap">
+      <div class="card-name">PT-141 (Bremelanotide)</div>
+      <div class="card-alias">Melanocortin Peptide — Sexual Health & Arousal</div>
+      <div class="card-tags">
+        <span class="tag red">Sexual Health</span>
+        <span class="tag">FDA Approved ♀</span>
+        <span class="tag violet">CNS</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'pt-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'pt-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'pt-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'pt-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'pt-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'pt-vs')">vs Viagra / Cialis</div>
+    </div>
+    <div id="pt-overview" class="tab-panel active">
+      <p class="desc">Works completely differently to Viagra/Cialis. Those are vasodilators — they handle blood flow. PT-141 activates melanocortin receptors (MC3R/MC4R) in the hypothalamus — triggering genuine neurological arousal before any physical response. This makes it the most targeted compound for PIED recovery, as PIED involves neurological desensitisation, not just blood flow. FDA approved for female sexual dysfunction.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Melanocortin agonist</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value green">FDA approved (women, HSDD) · not UK-licensed</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">SubQ · 1–2hr before use</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Moderate (Phase 3 trials)</div></div>
+      </div>
+    </div>
+    <div id="pt-dose" class="tab-panel">
+            <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Start Dose</td><td>0.5mg — always start here first time</td></tr>
+        <tr><td>Standard Dose</td><td>1mg</td></tr>
+        <tr><td>Timing</td><td>1–2 hours before</td></tr>
+        <tr><td>Route</td><td>Subcutaneous injection</td></tr>
+        <tr><td>Frequency</td><td>Situational — not daily</td></tr>
+        <tr><td>Max</td><td>1mg — nausea risk above this at start</td></tr>
+      </table>
+      <div class="warn-box"><strong>First Time Protocol</strong>Never use PT-141 for the first time on a date or important occasion. Test in a controlled environment first to assess personal response to flushing, nausea, and blood pressure changes.</div>
+    </div>
+    <div id="pt-timeline" class="tab-panel">
+            <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">30–60 min</div><div class="tl-text">Warmth, mild flushing, heightened awareness beginning.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">1–2 hours</div><div class="tl-text">Genuine arousal building — spontaneous, not forced. Peak effect window begins.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">2–4 hours</div><div class="tl-text">Peak window — strong arousal, enhanced sensitivity and performance.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">4–6 hours</div><div class="tl-text">Tapering off gradually.</div></div></div>
+      </div>
+    </div>
+    <div id="pt-benefits" class="tab-panel">
+            <ul class="benefit-list">
+        <li>Triggers genuine neurological arousal — not mechanical blood flow</li>
+        <li>Works for PIED — addresses neurological desensitisation directly</li>
+        <li>Significantly enhanced erection quality</li>
+        <li>Increased sexual confidence — arousal feels genuine not forced</li>
+        <li>Heightened sensitivity and sensation</li>
+        <li>Works in both men and women</li>
+        <li>Reduces performance anxiety via genuine arousal</li>
+        <li>Mild euphoria via melanocortin pathway</li>
+        <li>Mild appetite suppression post-dose</li>
+        <li>Some anti-inflammatory activity</li>
+        <li>Pairs with Cialis for complete PIED protocol — Cialis handles blood flow, PT-141 handles the brain</li>
+      </ul>
+    </div>
+    <div id="pt-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Nausea — the most common effect, reported in around 4 in 10 users in trials</li>
+        <li>Flushing and warmth</li>
+        <li>Headache</li>
+        <li>Temporary rise in blood pressure</li>
+        <li>Darkening of skin or freckles with repeated use</li>
+        <li>Injection-site reactions</li>
+        <li>Nausea can last several hours at higher doses</li>
+      </ul>
+      <div class="warn-box"><strong>Blood Pressure</strong>Avoid with uncontrolled high blood pressure or cardiovascular disease. Don't use more than once in 24 hours, and don't stack with other PT-141 or melanotan products.</div>
+    </div>
+    <div id="pt-vs" class="tab-panel">
+      <div class="section-label">PT-141 vs Sildenafil / Tadalafil</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>PT-141</th><th>Sildenafil / Tadalafil</th></tr>
+        <tr><td>Mechanism</td><td>Brain (melanocortin) ✓</td><td>Blood flow (PDE5)</td></tr>
+        <tr><td>Works On</td><td>Desire and arousal ✓</td><td>Erection mechanics</td></tr>
+        <tr><td>Works In</td><td>Men and women ✓</td><td>Mainly men</td></tr>
+        <tr><td>Onset</td><td>1–2 hours</td><td>30–60 min (sildenafil)</td></tr>
+        <tr><td>Side Effects</td><td>Nausea, flushing</td><td>Headache, flushing, congestion</td></tr>
+        <tr><td>Route</td><td>Injection</td><td>Oral ✓</td></tr>
+        <tr><td>Regulatory</td><td>Women only (US)</td><td>Approved, UK prescription / pharmacy ✓</td></tr>
+      </table>
+      <div class="note-box">Verdict: PT-141 acts on desire in the brain, Viagra and Cialis act on blood flow. PDE5 inhibitors are cheaper, more convenient and have decades of safety data.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Melanotan 1 (Afamelanotide) ═══ -->
+<div class="card" data-cats="aesthetic" data-name="Melanotan 1 MT1 afamelanotide tan tanning skin pigmentation melanin Scenesse">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#1a1a0d;">☀️</div>
+    <div class="card-title-wrap">
+      <div class="card-name">Melanotan 1 (Afamelanotide)</div>
+      <div class="card-alias">MC1R Peptide — Skin Pigmentation & UV Protection</div>
+      <div class="card-tags">
+        <span class="tag green">Aesthetic</span>
+        <span class="tag amber">Tanning</span>
+        <span class="tag cyan">Skin</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'mt1-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'mt1-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'mt1-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'mt1-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'mt1-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'mt1-vs')">vs Melanotan 2</div>
+    </div>
+    <div id="mt1-overview" class="tab-panel active">
+      <p class="desc">A synthetic analogue of alpha-MSH that selectively activates the MC1R receptor on melanocytes, increasing production of eumelanin (the dark, photo-protective pigment). The pharmaceutical form, afamelanotide (Scenesse), is an implant approved in the EU, UK and US for erythropoietic protoporphyria, a light-sensitivity disorder. Injectable grey-market versions are unapproved. More selective than Melanotan II, so fewer off-target effects.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Alpha-MSH analogue (MC1R)</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Approved implant (EPP) · injectable unapproved</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">SubQ · morning, with some UV exposure</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Moderate (afamelanotide trials) · Limited (injectable)</div></div>
+      </div>
+    </div>
+    <div id="mt1-dose" class="tab-panel">
+      <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Approved Form</td><td>16mg implant every ~2 months (clinic only, EPP)</td></tr>
+        <tr><td>Injectable Doses</td><td>Anecdotal only — no approved injectable dose</td></tr>
+        <tr><td>Test Dose</td><td>Start low (e.g. 0.25mg) to check nausea and flushing</td></tr>
+        <tr><td>Loading</td><td>Anecdotal: roughly 0.5–1mg daily for 1–2 weeks</td></tr>
+        <tr><td>Maintenance</td><td>Anecdotal: 1–2x weekly to hold colour</td></tr>
+        <tr><td>UV Exposure</td><td>Needs some UV to develop a tan — it primes the skin, it doesn't tan you on its own</td></tr>
+        <tr><td>Cycle</td><td>Short loading phase, then maintenance or stop</td></tr>
+      </table>
+      <div class="warn-box"><strong>Anecdotal Dosing</strong>These numbers are not from clinical trials of the injectable. The approved product is a clinic-administered implant.</div>
+    </div>
+    <div id="mt1-timeline" class="tab-panel">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Day 1–3</div><div class="tl-text">Possible flushing, nausea or tiredness while the body adjusts.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 1–2</div><div class="tl-text">Freckles and moles may darken. First visible colour with UV exposure.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 2–4</div><div class="tl-text">More even tan building. Fair skin tans more gradually than darker skin.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Maintenance</div><div class="tl-text">Colour holds with 1–2 doses per week and some UV. Fades over weeks after stopping.</div></div></div>
+      </div>
+    </div>
+    <div id="mt1-benefits" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Increased skin pigmentation — natural-looking tan</li>
+        <li>Pre-tans the skin before sun exposure</li>
+        <li>Photoprotective: raises UV tolerance (approved use in EPP)</li>
+        <li>Less sun-seeking needed for the same colour</li>
+        <li>More selective than Melanotan II ✓</li>
+        <li>Even skin tone in some users</li>
+        <li>Approved clinical use in humans (EPP) gives better safety data than most peptides here</li>
+      </ul>
+    </div>
+    <div id="mt1-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Nausea, especially on the first doses</li>
+        <li>Flushing and warmth</li>
+        <li>Headache or fatigue</li>
+        <li>Darkening of existing moles and freckles</li>
+        <li>New moles can appear</li>
+        <li>Injection-site reactions</li>
+        <li>Reduced appetite in some users</li>
+      </ul>
+      <div class="warn-box"><strong>Skin Check Needed</strong>Any change in a mole (size, shape, colour, border) needs a doctor. Avoid with a personal or family history of melanoma or many atypical moles. A tan does not replace sun protection.</div>
+    </div>
+    <div id="mt1-vs" class="tab-panel">
+      <div class="section-label">Melanotan 1 vs Melanotan 2</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>Melanotan 1</th><th>Melanotan 2</th></tr>
+        <tr><td>Receptor</td><td>MC1R selective ✓</td><td>MC1R + MC3R/MC4R</td></tr>
+        <tr><td>Tanning</td><td>Yes</td><td>Yes, often stronger</td></tr>
+        <tr><td>Libido / Erections</td><td>Minimal ✓</td><td>Strong effect</td></tr>
+        <tr><td>Nausea</td><td>Milder ✓</td><td>More common</td></tr>
+        <tr><td>Appetite</td><td>Slightly reduced</td><td>Reduced</td></tr>
+        <tr><td>Mole Changes</td><td>Reported</td><td>Reported, more cases</td></tr>
+        <tr><td>Human Data</td><td>Approved implant ✓</td><td>Not approved anywhere</td></tr>
+      </table>
+      <div class="note-box">Verdict: Melanotan 1 is the cleaner compound. Melanotan 2 hits more receptors and brings more side effects and more safety concerns.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     11. DIHEXA
+═══════════════════════════════════════════════════════ -->
+<div class="card" data-cats="cognitive" data-name="Dihexa nootropic cognitive memory synaptic BDNF limitless brain">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#0d0d1a;">💡</div>
+    <div class="card-title-wrap">
+      <div class="card-name">Dihexa</div>
+      <div class="card-alias">Most Potent Nootropic Peptide — Cognitive Performance</div>
+      <div class="card-tags">
+        <span class="tag violet">Cognitive</span>
+        <span class="tag red">Advanced</span>
+        <span class="tag">Neuroplasticity</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'dih-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'dih-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'dih-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'dih-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'dih-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'dih-vs')">vs Semax</div>
+    </div>
+    <div id="dih-overview" class="tab-panel active">
+      <p class="desc">The most potent nootropic peptide currently known — more potent than BDNF itself by orders of magnitude. Originally developed for Alzheimer's research. Promotes synaptic formation, memory consolidation, and cognitive processing at a fundamental neurological level. Very little human safety data — approach with caution. The closest real-world compound to the "Limitless" concept.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Angiotensin-IV analogue</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Unapproved · no human trials</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">Transdermal · weekly</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Preclinical only</div></div>
+      </div>
+    </div>
+    <div id="dih-dose" class="tab-panel">
+            <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Dose</td><td>10mg</td></tr>
+        <tr><td>Frequency</td><td>Weekly — transdermal application</td></tr>
+        <tr><td>Route</td><td>Transdermal (skin absorption)</td></tr>
+        <tr><td>Safety Profile</td><td>Limited human data — treat with caution</td></tr>
+      </table>
+      <div class="warn-box"><strong>Caution</strong>Very limited human safety data. Not for daily use. Treat as advanced tier — only after Tesamorelin and BPC-157 cognitive benefits are established as baseline.</div>
+    </div>
+    <div id="dih-timeline" class="tab-panel">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 1–2</div><div class="tl-text">Effects are largely anecdotal — some users report clearer thinking.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 3–4</div><div class="tl-text">Anecdotal reports of improved recall and learning.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Beyond</div><div class="tl-text">No controlled human data — treat all timeline claims as unverified.</div></div></div>
+      </div>
+    </div>
+    <div id="dih-benefits" class="tab-panel">
+            <ul class="benefit-list">
+        <li>Synaptic formation and connectivity</li>
+        <li>Memory consolidation — dramatically improved</li>
+        <li>Pattern recognition and processing speed</li>
+        <li>Cognitive performance improvement in research settings</li>
+        <li>Neuroprotective properties</li>
+        <li>Potential Alzheimer's prevention mechanism</li>
+        <li>Neuroplasticity at a fundamental level</li>
+      </ul>
+    </div>
+    <div id="dih-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>No formal human safety data exists</li>
+        <li>Headache and irritability reported anecdotally</li>
+        <li>Skin irritation at the application site</li>
+        <li>Possible sleep disruption</li>
+        <li>Theoretical risk of promoting unwanted cell growth (acts on the HGF / c-Met pathway)</li>
+      </ul>
+      <div class="warn-box"><strong>Very Limited Data</strong>Dihexa has never been through human clinical trials. Anyone with a personal or family history of cancer should avoid it.</div>
+    </div>
+    <div id="dih-vs" class="tab-panel">
+      <div class="section-label">Dihexa vs Semax</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>Dihexa</th><th>Semax</th></tr>
+        <tr><td>Potency</td><td>Extremely high ✓</td><td>Moderate</td></tr>
+        <tr><td>Human Data</td><td>None</td><td>Limited ✓</td></tr>
+        <tr><td>Mechanism</td><td>HGF / c-Met synaptogenesis</td><td>BDNF upregulation</td></tr>
+        <tr><td>Route</td><td>Transdermal / oral</td><td>Nasal ✓</td></tr>
+        <tr><td>Safety Profile</td><td>Unknown</td><td>Better understood ✓</td></tr>
+        <tr><td>Everyday Use</td><td>Not recommended</td><td>Reasonable ✓</td></tr>
+        <tr><td>Regulatory</td><td>Unapproved</td><td>Approved in Russia ✓</td></tr>
+      </table>
+      <div class="note-box">Verdict: Dihexa is more potent in theory but has no human safety data. Semax is the more sensible choice for focus.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     12. EPITHALON
+═══════════════════════════════════════════════════════ -->
+<div class="card" data-cats="longevity" data-name="Epithalon telomere longevity anti-ageing sleep pineal">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#0a1a0a;">♾️</div>
+    <div class="card-title-wrap">
+      <div class="card-name">Epithalon</div>
+      <div class="card-alias">Telomere Peptide — Longevity & Anti-Ageing</div>
+      <div class="card-tags">
+        <span class="tag">Longevity</span>
+        <span class="tag green">Anti-Ageing</span>
+        <span class="tag cyan">Sleep</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'epi-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'epi-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'epi-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'epi-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'epi-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'epi-vs')">vs FOXO4-DRI</div>
+    </div>
+    <div id="epi-overview" class="tab-panel active">
+      <p class="desc">A tetrapeptide derived from the pineal gland. Works by activating telomerase — the enzyme that elongates telomeres, the protective caps on chromosomes that shorten with age. Longer telomeres = slower cellular ageing. Also regulates melatonin production for improved sleep. Quarterly short cycles rather than continuous use.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Tetrapeptide (pineal-derived)</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Unapproved (research only)</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">SubQ · evening</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Limited (small Russian studies, animal data)</div></div>
+      </div>
+    </div>
+    <div id="epi-dose" class="tab-panel">
+            <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Dose</td><td>10mg daily</td></tr>
+        <tr><td>Cycle</td><td>10 days on — then stop</td></tr>
+        <tr><td>Frequency</td><td>Once per quarter (every 3 months)</td></tr>
+        <tr><td>Route</td><td>Subcutaneous</td></tr>
+        <tr><td>Timing</td><td>Evening — supports melatonin regulation</td></tr>
+      </table>
+    </div>
+    <div id="epi-timeline" class="tab-panel">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Day 1–10</div><div class="tl-text">Treatment window. Some report deeper sleep and vivid dreams.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 2–4</div><div class="tl-text">Sleep quality and energy may feel improved.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Month 1–3</div><div class="tl-text">Subtle effects only; any benefit is long-term and hard to measure.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Every 3 months</div><div class="tl-text">Repeat the short cycle.</div></div></div>
+      </div>
+    </div>
+    <div id="epi-benefits" class="tab-panel">
+            <ul class="benefit-list">
+        <li>Telomere elongation — directly slows cellular ageing</li>
+        <li>Telomerase enzyme activation</li>
+        <li>Melatonin regulation — improved sleep quality</li>
+        <li>Antioxidant activity</li>
+        <li>Immune system regulation</li>
+        <li>Potential cancer prevention via cellular repair</li>
+        <li>Anti-ageing systemically at cellular level</li>
+        <li>Circadian rhythm regulation</li>
+      </ul>
+    </div>
+    <div id="epi-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Injection-site irritation</li>
+        <li>Drowsiness or vivid dreams (melatonin effect)</li>
+        <li>Headache</li>
+        <li>Mild digestive upset</li>
+        <li>Theoretical concern: telomerase activation and cancer cell growth</li>
+      </ul>
+      <div class="warn-box"><strong>Theoretical Cancer Risk</strong>Telomerase is active in most cancers. Avoid with any history of cancer. Short quarterly cycles are used for this reason.</div>
+    </div>
+    <div id="epi-vs" class="tab-panel">
+      <div class="section-label">Epithalon vs FOXO4-DRI</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>Epithalon</th><th>FOXO4-DRI</th></tr>
+        <tr><td>Approach</td><td>Lengthens telomeres</td><td>Clears senescent cells</td></tr>
+        <tr><td>Mechanism</td><td>Telomerase activation</td><td>Disrupts FOXO4–p53 binding</td></tr>
+        <tr><td>Human Data</td><td>Small studies ✓</td><td>Almost none</td></tr>
+        <tr><td>Cycle</td><td>10 days quarterly</td><td>Experimental</td></tr>
+        <tr><td>Best For</td><td>Sleep, general longevity ✓</td><td>Research interest</td></tr>
+        <tr><td>Safety Profile</td><td>Better understood ✓</td><td>Unknown</td></tr>
+        <tr><td>Cost</td><td>Lower ✓</td><td>Higher</td></tr>
+      </table>
+      <div class="note-box">Verdict: Epithalon has the more usable evidence and a simple protocol. FOXO4-DRI is still an experimental research compound.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     13. NAD+
+═══════════════════════════════════════════════════════ -->
+<div class="card" data-cats="longevity metabolic" data-name="NAD+ nicotinamide adenine dinucleotide energy DNA repair longevity">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#1a1a0a;">⚗️</div>
+    <div class="card-title-wrap">
+      <div class="card-name">NAD+</div>
+      <div class="card-alias">Nicotinamide Adenine Dinucleotide — Cellular Energy & Longevity</div>
+      <div class="card-tags">
+        <span class="tag">Longevity</span>
+        <span class="tag amber">Energy</span>
+        <span class="tag green">DNA Repair</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'nad-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'nad-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'nad-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'nad-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'nad-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'nad-vs')">vs MOTS-C</div>
+    </div>
+    <div id="nad-overview" class="tab-panel active">
+      <p class="desc">A coenzyme found in every cell. Declines significantly with age. Essential for mitochondrial function, DNA repair, and cellular energy production. Lower priority in younger adults, where the decline is less pronounced. Pairs well with MOTS-C for comprehensive mitochondrial support.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Coenzyme</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Supplement (oral) · unapproved injectable</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">SubQ or IV · morning</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Moderate (oral precursors) · Limited (injected)</div></div>
+      </div>
+    </div>
+    <div id="nad-dose" class="tab-panel">
+            <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Standard Dose</td><td>500mg daily</td></tr>
+        <tr><td>Higher Dose</td><td>1000mg daily</td></tr>
+        <tr><td>Route</td><td>Subcutaneous or IV</td></tr>
+        <tr><td>Timing</td><td>Morning</td></tr>
+      </table>
+    </div>
+    <div id="nad-timeline" class="tab-panel">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 1</div><div class="tl-text">Flushing or tiredness is common while the body adjusts.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 2–4</div><div class="tl-text">Steadier energy and mental clarity reported.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 4–8</div><div class="tl-text">Better recovery from training and sleep reported.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 8+</div><div class="tl-text">Benefit is most noticeable in older adults.</div></div></div>
+      </div>
+    </div>
+    <div id="nad-benefits" class="tab-panel">
+            <ul class="benefit-list">
+        <li>Cellular energy production — fuels mitochondria</li>
+        <li>Mitochondrial function support</li>
+        <li>DNA repair processes</li>
+        <li>Supports healthy ageing and longevity</li>
+        <li>Sirtuin activation — longevity gene expression</li>
+        <li>Cognitive function support</li>
+        <li>Metabolic health improvement</li>
+        <li>Immune system function</li>
+      </ul>
+    </div>
+    <div id="nad-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Flushing, warmth or chest tightness, especially with fast infusions</li>
+        <li>Nausea or stomach cramps</li>
+        <li>Fatigue or headache</li>
+        <li>Burning or pain at the SubQ injection site</li>
+        <li>Dizziness — slow the infusion rate if it occurs</li>
+        <li>Long-term effects of injected NAD+ are not well studied</li>
+      </ul>
+      <div class="warn-box"><strong>Rate Matters</strong>Most reactions are related to injection or infusion speed. IV NAD+ should be given by a trained clinician.</div>
+    </div>
+    <div id="nad-vs" class="tab-panel">
+      <div class="section-label">NAD+ vs MOTS-C</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>NAD+</th><th>MOTS-C</th></tr>
+        <tr><td>Role</td><td>Coenzyme for energy and DNA repair</td><td>Signals metabolism via AMPK</td></tr>
+        <tr><td>Best For</td><td>Longevity, recovery</td><td>Fat loss, metabolic health ✓</td></tr>
+        <tr><td>Impact at 24</td><td>Lower ROI</td><td>Moderate</td></tr>
+        <tr><td>Route</td><td>SubQ / IV</td><td>SubQ</td></tr>
+        <tr><td>Side Effects</td><td>Flushing, cramps</td><td>Fatigue, dizziness</td></tr>
+        <tr><td>Human Data</td><td>Oral precursors studied ✓</td><td>Early trials</td></tr>
+        <tr><td>Stack</td><td>Pairs with MOTS-C</td><td>Pairs with NAD+</td></tr>
+      </table>
+      <div class="note-box">Verdict: NAD+ pays off more as you age. MOTS-C is the better pick for younger people looking for metabolic benefit.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Glutathione ═══ -->
+<div class="card" data-cats="longevity aesthetic" data-name="Glutathione GSH antioxidant detox liver skin brightening immune oxidative stress">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#0d141a;">💧</div>
+    <div class="card-title-wrap">
+      <div class="card-name">Glutathione</div>
+      <div class="card-alias">Master Antioxidant — Detox, Immune & Skin Support</div>
+      <div class="card-tags">
+        <span class="tag green">Longevity</span>
+        <span class="tag amber">Antioxidant</span>
+        <span class="tag cyan">Skin</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'gsh-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'gsh-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'gsh-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'gsh-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'gsh-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'gsh-vs')">vs NAC</div>
+    </div>
+    <div id="gsh-overview" class="tab-panel active">
+      <p class="desc">A tripeptide (glutamate, cysteine, glycine) made in every cell and known as the body's main antioxidant. It neutralises free radicals, supports liver detoxification and recycles other antioxidants like vitamin C. Levels fall with age, illness and heavy alcohol use. It is sold as oral or liposomal supplements, and as injections and IV in clinics. Oral absorption is debated, though liposomal and sublingual forms raise blood levels in studies.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Tripeptide antioxidant</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Supplement (oral) · injectable unapproved</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">Oral, SubQ or IV · morning</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Moderate (oral studies) · Limited (skin lightening)</div></div>
+      </div>
+    </div>
+    <div id="gsh-dose" class="tab-panel">
+      <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Oral / Liposomal</td><td>250–500mg daily</td></tr>
+        <tr><td>Sublingual</td><td>100–250mg daily</td></tr>
+        <tr><td>SubQ Injection</td><td>Clinic ranges: ~100–200mg, 2–3x weekly</td></tr>
+        <tr><td>IV (clinic)</td><td>600–1200mg weekly in clinic settings</td></tr>
+        <tr><td>Timing</td><td>Morning, empty stomach for oral</td></tr>
+        <tr><td>Cycle</td><td>Continuous at low dose, or 8–12 weeks on / off</td></tr>
+        <tr><td>Support Nutrients</td><td>NAC, vitamin C, selenium and glycine support the body's own production</td></tr>
+      </table>
+      <div class="note-box">Many people get a similar effect from NAC plus glycine, which raise your own glutathione production at far lower cost.</div>
+      <div class="warn-box"><strong>IV Use</strong>IV glutathione should only be given by a trained clinician. The skin-lightening use is not approved, and regulators in several countries have warned against it.</div>
+    </div>
+    <div id="gsh-timeline" class="tab-panel">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 1–2</div><div class="tl-text">Often no obvious change. Some report slightly better energy.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Week 2–4</div><div class="tl-text">Better recovery from workouts and fewer hangover-type days reported.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Month 2–3</div><div class="tl-text">Skin brightness and clarity may improve; effects vary widely.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Month 3+</div><div class="tl-text">Skin tone changes (where seen) are modest. Levels return to baseline after stopping.</div></div></div>
+      </div>
+    </div>
+    <div id="gsh-benefits" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Main cellular antioxidant — neutralises free radicals</li>
+        <li>Supports liver detoxification</li>
+        <li>Supports immune function</li>
+        <li>Recycles vitamin C and E</li>
+        <li>Better exercise recovery and less oxidative stress</li>
+        <li>May improve skin brightness and clarity</li>
+        <li>Supports mitochondrial health</li>
+        <li>Levels decline with age — useful when low</li>
+        <li>Pairs with NAD+ and MOTS-C in a longevity stack</li>
+        <li>Oral and liposomal options avoid injections</li>
+      </ul>
+    </div>
+    <div id="gsh-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>Bloating, cramps or loose stools (oral)</li>
+        <li>Rash or itching (allergy, uncommon)</li>
+        <li>Flushing or chest tightness with fast IV</li>
+        <li>Injection-site pain or burning (SubQ)</li>
+        <li>Skin lightening can be uneven or patchy</li>
+        <li>Zinc and mineral depletion with very high long-term use</li>
+      </ul>
+      <div class="warn-box"><strong>Skin Lightening</strong>Using glutathione to lighten skin is not an approved use. Avoid with asthma that is sensitive to sulphites, and check with a clinician before injecting.</div>
+    </div>
+    <div id="gsh-vs" class="tab-panel">
+      <div class="section-label">Glutathione vs NAC</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>Glutathione</th><th>NAC</th></tr>
+        <tr><td>Form</td><td>Direct tripeptide</td><td>Precursor (cysteine)</td></tr>
+        <tr><td>Oral Absorption</td><td>Variable</td><td>Reliable ✓</td></tr>
+        <tr><td>Raises Own GSH</td><td>Indirectly</td><td>Yes ✓</td></tr>
+        <tr><td>Cost</td><td>Higher</td><td>Very low ✓</td></tr>
+        <tr><td>Skin Effect</td><td>Reported (limited)</td><td>Minimal</td></tr>
+        <tr><td>IV / Injectable</td><td>Yes ✓</td><td>No</td></tr>
+        <tr><td>Evidence</td><td>Moderate</td><td>Strong ✓</td></tr>
+      </table>
+      <div class="note-box">Verdict: NAC is the cheaper way to raise glutathione. Direct glutathione makes sense when you want a faster, higher dose or a clinic-based approach.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     14. 5-AMINO-1MQ
+═══════════════════════════════════════════════════════ -->
+<div class="card" data-cats="metabolic longevity" data-name="5-Amino-1MQ NNMT fat loss metabolic NAD longevity">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#1a0d0a;">🔬</div>
+    <div class="card-title-wrap">
+      <div class="card-name">5-Amino-1MQ</div>
+      <div class="card-alias">NNMT Inhibitor — Fat Loss & Metabolic Health</div>
+      <div class="card-tags">
+        <span class="tag amber">Metabolic</span>
+        <span class="tag">Fat Loss</span>
+        <span class="tag green">Longevity</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'amino-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'amino-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'amino-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'amino-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'amino-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'amino-vs')">vs MOTS-C</div>
+    </div>
+    <div id="amino-overview" class="tab-panel active">
+      <p class="desc">A small molecule inhibitor of NNMT (Nicotinamide N-methyltransferase). By blocking NNMT, it increases NAD+ availability and activates fat burning pathways in adipose tissue. Works in complement with MOTS-C and NAD+ for a comprehensive metabolic and longevity stack. Still early-stage research in humans.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">NNMT inhibitor (small molecule)</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Unapproved (research only)</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">Oral (typical) · not established</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Preclinical only</div></div>
+      </div>
+    </div>
+    <div id="amino-dose" class="tab-panel">
+      <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Validated Human Dose</td><td>None established</td></tr>
+        <tr><td>Commonly Cited</td><td>Anecdotal oral doses — unverified</td></tr>
+        <tr><td>Route</td><td>Oral (typical) · injectable versions exist</td></tr>
+        <tr><td>Timing</td><td>Not established — morning is common</td></tr>
+        <tr><td>Cycle</td><td>Not established</td></tr>
+      </table>
+      <div class="warn-box"><strong>Human Dosing Not Established</strong>There are no published human dosing studies. Any numbers you see online are anecdotal.</div>
+    </div>
+    <div id="amino-timeline" class="tab-panel">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Human Timeline</div><div class="tl-text">Not established — no human trials.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Animal Data</div><div class="tl-text">Fat mass reduction in mice over several weeks.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Realistic Expectation</div><div class="tl-text">Treat any fat-loss claims as unproven.</div></div></div>
+      </div>
+    </div>
+    <div id="amino-benefits" class="tab-panel">
+            <ul class="benefit-list">
+        <li>Fat cell shrinkage via NNMT inhibition</li>
+        <li>Raises intracellular NAD+ levels</li>
+        <li>Improves metabolic rate in adipose tissue</li>
+        <li>Supports muscle stem cell regeneration</li>
+        <li>Longevity pathway activation</li>
+        <li>Pairs synergistically with MOTS-C and NAD+</li>
+      </ul>
+    </div>
+    <div id="amino-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>No formal human safety data exists</li>
+        <li>Anecdotal: jitteriness, insomnia or restlessness</li>
+        <li>Anecdotal: stomach upset</li>
+        <li>Possible raised heart rate</li>
+        <li>Unknown long-term effects</li>
+      </ul>
+      <div class="warn-box"><strong>Very Limited Data</strong>Almost all evidence comes from mouse studies. Purity and dosing of grey-market products are uncertain.</div>
+    </div>
+    <div id="amino-vs" class="tab-panel">
+      <div class="section-label">5-Amino-1MQ vs MOTS-C</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>5-Amino-1MQ</th><th>MOTS-C</th></tr>
+        <tr><td>Mechanism</td><td>NNMT inhibition</td><td>AMPK activation</td></tr>
+        <tr><td>Route</td><td>Oral / injectable</td><td>SubQ injection</td></tr>
+        <tr><td>Fat Loss</td><td>Moderate (animal data)</td><td>Moderate</td></tr>
+        <tr><td>Endurance / Energy</td><td>Minimal</td><td>Stronger ✓</td></tr>
+        <tr><td>Human Data</td><td>Almost none</td><td>Early trials ✓</td></tr>
+        <tr><td>Cost</td><td>Lower ✓</td><td>Higher</td></tr>
+        <tr><td>Stackable</td><td>Yes</td><td>Yes</td></tr>
+      </table>
+      <div class="note-box">Verdict: 5-Amino-1MQ is cheaper but largely unproven. MOTS-C has more human data behind it.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     15. FOXO4-DRI
+═══════════════════════════════════════════════════════ -->
+<div class="card" data-cats="longevity" data-name="FOXO4-DRI senolytic senescent cells longevity anti-ageing">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="card-icon" style="background:#0a0a1a;">🧬</div>
+    <div class="card-title-wrap">
+      <div class="card-name">FOXO4-DRI</div>
+      <div class="card-alias">Senolytic Peptide — Cellular Longevity</div>
+      <div class="card-tags">
+        <span class="tag">Longevity</span>
+        <span class="tag red">Advanced</span>
+        <span class="tag green">Anti-Ageing</span>
+      </div>
+    </div>
+    <span class="chevron">⌄</span>
+  </div>
+  <div class="card-body">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this, 'fox-overview')">Overview</div>
+      <div class="tab" onclick="switchTab(this, 'fox-dose')">Dosing</div>
+      <div class="tab" onclick="switchTab(this, 'fox-timeline')">Timeline</div>
+      <div class="tab" onclick="switchTab(this, 'fox-benefits')">Benefits</div>
+      <div class="tab" onclick="switchTab(this, 'fox-sides')">Side Effects</div>
+      <div class="tab" onclick="switchTab(this, 'fox-vs')">vs Epithalon</div>
+    </div>
+    <div id="fox-overview" class="tab-panel active">
+      <p class="desc">A senolytic peptide — it targets and eliminates senescent cells (zombie cells that have stopped dividing but refuse to die and release inflammatory signals). Clearing these cells is one of the most promising longevity interventions known. Very experimental in humans — primarily animal research. Not a current priority at 24 but worth understanding for long-term stack planning.</p>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Type</div><div class="info-box-value">Senolytic peptide</div></div>
+        <div class="info-box"><div class="info-box-label">Regulatory Status</div><div class="info-box-value amber">Unapproved · experimental</div></div>
+        <div class="info-box"><div class="info-box-label">Route & Timing</div><div class="info-box-value blue">Injection · experimental</div></div>
+        <div class="info-box"><div class="info-box-label">Evidence</div><div class="info-box-value">Preclinical only</div></div>
+      </div>
+    </div>
+    <div id="fox-dose" class="tab-panel">
+      <table class="dose-table">
+        <tr><th>Variable</th><th>Detail</th></tr>
+        <tr><td>Validated Human Dose</td><td>None established</td></tr>
+        <tr><td>Animal Studies</td><td>Intermittent dosing in mice</td></tr>
+        <tr><td>Route</td><td>Injection (experimental)</td></tr>
+        <tr><td>Timing</td><td>Not established</td></tr>
+        <tr><td>Cycle</td><td>Not established — intermittent in animal studies</td></tr>
+      </table>
+      <div class="warn-box"><strong>Human Dosing Not Established</strong>There is no human dosing data. Anything you see online is extrapolated from mice.</div>
+    </div>
+    <div id="fox-timeline" class="tab-panel">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Human Timeline</div><div class="tl-text">Not established — no human trials.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Animal Data</div><div class="tl-text">Reduced senescent cell burden and improved tissue function in aged mice within weeks.</div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div><div class="tl-time">Realistic Expectation</div><div class="tl-text">Research interest only.</div></div></div>
+      </div>
+    </div>
+    <div id="fox-benefits" class="tab-panel">
+            <ul class="benefit-list">
+        <li>Eliminates senescent (zombie) cells</li>
+        <li>Reduces chronic inflammation from senescent cell SASP</li>
+        <li>Supports tissue regeneration by clearing cellular debris</li>
+        <li>Hair regrowth via follicle senescent cell clearance</li>
+        <li>Potential significant longevity extension</li>
+        <li>Reduces age-related disease risk</li>
+      </ul>
+      <div class="warn-box"><strong>Advanced Protocol Only</strong>Primarily animal data. Human protocols still highly experimental. Not a near-term priority — establish full foundation stack first.</div>
+    </div>
+    <div id="fox-sides" class="tab-panel">
+      <ul class="benefit-list">
+        <li>No human safety data exists</li>
+        <li>Possible kidney or liver stress (unknown)</li>
+        <li>Theoretical risk of damaging healthy cells</li>
+        <li>Senescent cells play a role in wound healing — clearing them may impair it</li>
+        <li>Interference with the p53 tumour-suppressor pathway is a theoretical concern</li>
+      </ul>
+      <div class="warn-box"><strong>Experimental Only</strong>FOXO4-DRI has only been tested in animals and cell studies. Not suitable for self-experimentation.</div>
+    </div>
+    <div id="fox-vs" class="tab-panel">
+      <div class="section-label">FOXO4-DRI vs Epithalon</div>
+      <table class="dose-table">
+        <tr><th>Factor</th><th>FOXO4-DRI</th><th>Epithalon</th></tr>
+        <tr><td>Approach</td><td>Clears senescent cells</td><td>Lengthens telomeres</td></tr>
+        <tr><td>Mechanism</td><td>Disrupts FOXO4–p53 binding</td><td>Telomerase activation</td></tr>
+        <tr><td>Human Data</td><td>Almost none</td><td>Small studies ✓</td></tr>
+        <tr><td>Cycle</td><td>Experimental</td><td>10 days quarterly</td></tr>
+        <tr><td>Best For</td><td>Research interest</td><td>Sleep, general longevity ✓</td></tr>
+        <tr><td>Safety Profile</td><td>Unknown</td><td>Better understood ✓</td></tr>
+        <tr><td>Cost</td><td>Higher</td><td>Lower ✓</td></tr>
+      </table>
+      <div class="note-box">Verdict: FOXO4-DRI is a long-term research topic. Epithalon has the more usable evidence.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end grid -->
+
+<div class="disclaimer">
+  For research and educational reference only. Not for human consumption. Not medical advice.<br>
+  Peptide Master — Most compounds listed are unlicensed in the UK and not approved for human use.
+</div>
+
+<script>
+// ── TOGGLE CARD ──
+function toggleCard(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+  // close other cards
+  document.querySelectorAll('.card.open').forEach(c => {
+    if (c !== card) c.classList.remove('open');
+  });
+  updateCount();
+}
+
+// ── SWITCH TAB ──
+function switchTab(tabEl, panelId) {
+  const body = tabEl.closest('.card-body');
+  body.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  body.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  tabEl.classList.add('active');
+  const panel = document.getElementById(panelId);
+  if (panel) panel.classList.add('active');
+}
+
+// ── SEARCH ──
+function filterCards() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(card => {
+    const name = (card.dataset.name || '').toLowerCase();
+    const text = card.innerText.toLowerCase();
+    card.classList.toggle('hidden', q && !name.includes(q) && !text.includes(q));
+  });
+  updateCount();
+}
+
+// ── CATEGORY FILTER ──
+function filterCat(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    if (cat === 'all') {
+      card.classList.remove('hidden');
+    } else {
+      const cats = (card.dataset.cats || '').toLowerCase();
+      card.classList.toggle('hidden', !cats.includes(cat));
+    }
+  });
+  updateCount();
+}
+
+// ── COUNT ──
+function updateCount() {
+  const visible = document.querySelectorAll('.card:not(.hidden)').length;
+  document.getElementById('visibleCount').textContent = visible;
+}
+
+updateCount();
+</script>
+</body>
+</html>
