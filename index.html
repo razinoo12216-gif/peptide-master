@@ -255,7 +255,7 @@ body::after {
   border-radius: 4px;
   background: var(--blue-dim);
   color: var(--blue-light);
-  border: 1px solid var(--blue)30;
+  border: 1px solid #2196f34d;
 }
 
 .tag.green { background: #00e67615; color: var(--green); border-color: #00e67630; }
@@ -469,7 +469,7 @@ body::after {
 
 .dose-table td {
   padding: 8px 10px;
-  border-bottom: 1px solid var(--border)80;
+  border-bottom: 1px solid #1a2a4080;
   color: var(--text);
   line-height: 1.4;
   vertical-align: top;
@@ -506,7 +506,7 @@ body::after {
 
 .note-box {
   background: var(--blue-dim);
-  border: 1px solid var(--blue)30;
+  border: 1px solid #2196f34d;
   border-radius: 8px;
   padding: 10px 12px;
   font-size: 11px;
@@ -2765,30 +2765,29 @@ function switchTab(tabEl, panelId) {
   if (panel) panel.classList.add('active');
 }
 
-// ── SEARCH ──
-function filterCards() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
+// ── SEARCH + CATEGORY FILTER (combined) ──
+let currentCat = 'all';
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
   document.querySelectorAll('.card').forEach(card => {
-    const name = (card.dataset.name || '').toLowerCase();
-    const text = card.innerText.toLowerCase();
-    card.classList.toggle('hidden', q && !name.includes(q) && !text.includes(q));
+    const cats = (card.dataset.cats || '').toLowerCase().split(/\s+/);
+    const catOk = currentCat === 'all' || cats.includes(currentCat);
+    // textContent includes collapsed cards and hidden tabs
+    const text = ((card.dataset.name || '') + ' ' + card.textContent).toLowerCase();
+    const searchOk = !q || text.includes(q);
+    card.classList.toggle('hidden', !(catOk && searchOk));
   });
   updateCount();
 }
 
-// ── CATEGORY FILTER ──
+function filterCards() { applyFilters(); }
+
 function filterCat(cat, btn) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  document.querySelectorAll('.card').forEach(card => {
-    if (cat === 'all') {
-      card.classList.remove('hidden');
-    } else {
-      const cats = (card.dataset.cats || '').toLowerCase();
-      card.classList.toggle('hidden', !cats.includes(cat));
-    }
-  });
-  updateCount();
+  currentCat = cat;
+  applyFilters();
 }
 
 // ── COUNT ──
