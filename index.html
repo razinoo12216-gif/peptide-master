@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Peptide Master Reference</title>
+<title>Twelve's Peptide Guide</title>
+<meta name="author" content="Twelve">
+<meta name="copyright" content="© 2026 Twelve's Peptide Guide. All rights reserved.">
 <meta name="description" content="Free educational reference for 20 peptides: dosing, timelines, benefits, side effects and PubMed sources, with every claim labelled by evidence level.">
 <meta name="theme-color" content="#04080f">
 <link rel="canonical" href="https://peptide-master-12.netlify.app/">
@@ -11,20 +13,20 @@
 <link rel="apple-touch-icon" href="https://peptide-master-12.netlify.app/og-image.jpg">
 <!-- Link previews (Snapchat, WhatsApp, iMessage, Instagram, Facebook) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Peptide Master">
+<meta property="og:site_name" content="Twelve's Peptide Guide">
 <meta property="og:url" content="https://peptide-master-12.netlify.app/">
-<meta property="og:title" content="Peptide Master: The Peptide Reference Guide">
+<meta property="og:title" content="Twelve's Peptide Guide">
 <meta property="og:description" content="Free educational reference for 20 peptides: dosing, timelines, benefits, side effects and PubMed sources, with every claim labelled by evidence level.">
 <meta property="og:image" content="https://peptide-master-12.netlify.app/og-image.jpg">
 <meta property="og:image:secure_url" content="https://peptide-master-12.netlify.app/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Peptide Master: The Peptide Reference Guide for 20 peptides">
+<meta property="og:image:alt" content="Twelve's Peptide Guide: 20 peptides">
 <meta property="og:locale" content="en_GB">
 <!-- X / Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Peptide Master: The Peptide Reference Guide">
+<meta name="twitter:title" content="Twelve's Peptide Guide">
 <meta name="twitter:description" content="Free educational reference for 20 peptides: dosing, timelines, benefits, side effects and PubMed sources, with every claim labelled by evidence level.">
 <meta name="twitter:image" content="https://peptide-master-12.netlify.app/og-image.jpg">
 <style>
@@ -104,6 +106,20 @@ body::after {
   color: var(--blue);
   margin-bottom: 6px;
 }
+
+.header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.source-link {
+  flex-shrink: 0; margin-top: 2px;
+  font-size: 11px; font-weight: 600; color: var(--blue-light); text-decoration: none;
+  background: var(--blue-dim); border: 1px solid #2196f34d; border-radius: 20px; padding: 6px 12px;
+  white-space: nowrap; transition: all 0.2s;
+}
+.source-link:hover { border-color: var(--blue); background: #2196f326; }
+.watermark {
+  position: fixed; right: 10px; bottom: 8px; z-index: 300; pointer-events: none;
+  font-size: 9px; letter-spacing: 1px; color: rgba(232,240,254,0.22); font-weight: 600;
+}
+.disclaimer .copyright { margin-top: 8px; color: var(--muted); }
 
 .header h1 {
   font-family: 'Space Grotesk', sans-serif;
@@ -568,8 +584,13 @@ body::after {
 <body>
 
 <div class="header">
-  <div class="header-brand">Peptide Master</div>
-  <h1>Peptide Master File</h1>
+  <div class="header-top">
+    <div>
+      <div class="header-brand">Peptide Master</div>
+      <h1>Twelve's Peptide Guide</h1>
+    </div>
+    <a class="source-link" href="https://peplite.co.uk" target="_blank" rel="noopener">My personal source ↗</a>
+  </div>
   <p>Educational reference — dosing, cycles, timelines, benefits, side effects</p>
   <div class="search-row">
     <div class="search-wrap">
@@ -2893,8 +2914,10 @@ body::after {
 
 <div class="disclaimer">
   For research and educational reference only. Not for human consumption. Not medical advice.<br>
-  Peptide Master — Independent educational reference.
+  Twelve's Peptide Guide.
+  <div class="copyright">© 2026 Twelve's Peptide Guide. All rights reserved. Content may not be copied, reproduced or republished without permission.</div>
 </div>
+<div class="watermark">© Twelve's Peptide Guide</div>
 
 <script>
 // ── TOGGLE CARD ──
@@ -2942,6 +2965,14 @@ function filterCat(cat, btn) {
   currentCat = cat;
   applyFilters();
 }
+
+// ── COPY ATTRIBUTION ──
+document.addEventListener('copy', e => {
+  const sel = document.getSelection().toString();
+  if (sel.length < 80) return;
+  e.clipboardData.setData('text/plain', sel + "\n\nSource: Twelve's Peptide Guide, " + location.origin + "/ (© 2026, all rights reserved)");
+  e.preventDefault();
+});
 
 // ── COUNT ──
 function updateCount() {
