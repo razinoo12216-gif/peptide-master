@@ -8,17 +8,17 @@
 <meta name="copyright" content="© 2026 Twelve's Peptide Guide. All rights reserved.">
 <meta name="description" content="Free educational reference for 20 peptides: dosing, timelines, benefits, side effects and PubMed sources, with every claim labelled by evidence level.">
 <meta name="theme-color" content="#04080f">
-<link rel="canonical" href="https://peptide-master-12.netlify.app/">
+<link rel="canonical" href="https://twelves-peps.netlify.app/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2304080f'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle'%3E%F0%9F%A7%AC%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="https://peptide-master-12.netlify.app/og-image.jpg">
+<link rel="apple-touch-icon" href="https://twelves-peps.netlify.app/og-image.jpg">
 <!-- Link previews (Snapchat, WhatsApp, iMessage, Instagram, Facebook) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Twelve's Peptide Guide">
-<meta property="og:url" content="https://peptide-master-12.netlify.app/">
+<meta property="og:url" content="https://twelves-peps.netlify.app/">
 <meta property="og:title" content="Twelve's Peptide Guide">
 <meta property="og:description" content="Free educational reference for 20 peptides: dosing, timelines, benefits, side effects and PubMed sources, with every claim labelled by evidence level.">
-<meta property="og:image" content="https://peptide-master-12.netlify.app/og-image.jpg">
-<meta property="og:image:secure_url" content="https://peptide-master-12.netlify.app/og-image.jpg">
+<meta property="og:image" content="https://twelves-peps.netlify.app/og-image.jpg">
+<meta property="og:image:secure_url" content="https://twelves-peps.netlify.app/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Twelve's Peptide Guide">
 <meta name="twitter:description" content="Free educational reference for 20 peptides: dosing, timelines, benefits, side effects and PubMed sources, with every claim labelled by evidence level.">
-<meta name="twitter:image" content="https://peptide-master-12.netlify.app/og-image.jpg">
+<meta name="twitter:image" content="https://twelves-peps.netlify.app/og-image.jpg">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
@@ -568,6 +568,83 @@ body::after {
 .tip-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--text); line-height: 1.5; }
 .tip-list li::before { content: '→'; color: var(--amber); font-weight: 700; font-size: 11px; flex-shrink: 0; margin-top: 1px; }
 
+/* ── VIEW NAV ── */
+.view-nav { display: flex; gap: 6px; overflow-x: auto; padding: 12px 20px 0; scrollbar-width: none; }
+.view-nav::-webkit-scrollbar { display: none; }
+.view-btn { flex-shrink: 0; background: rgba(8,14,26,0.85); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+.view-btn.active, .view-btn:hover { color: var(--white); border-color: var(--blue); background: #2196f326; }
+.view { display: none; }
+.view.active { display: block; }
+.panel { background: rgba(12,20,36,0.94); border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px; margin: 16px 20px; }
+.panel h2 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: var(--white); margin-bottom: 4px; }
+.panel .sub { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.field input, .field select { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; color: var(--text); font-size: 14px; font-family: 'Inter', sans-serif; outline: none; width: 100%; }
+.field input:focus, .field select:focus { border-color: var(--blue); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.dose-wrap { display: flex; gap: 6px; }
+.dose-wrap select { width: 80px; flex-shrink: 0; }
+/* calculator result */
+.calc-result { margin-top: 16px; background: linear-gradient(135deg, #0d2137 0%, #0a1628 100%); border: 1px solid var(--blue); border-radius: 12px; padding: 16px; text-align: center; }
+.calc-units { font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; color: var(--white); line-height: 1; }
+.calc-units small { font-size: 16px; color: var(--blue-light); margin-left: 4px; }
+.calc-line { font-size: 12px; color: var(--blue-light); margin-top: 6px; }
+.calc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.calc-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 6px; }
+.calc-stat b { display: block; font-size: 14px; color: var(--white); }
+.calc-stat span { font-size: 9px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); }
+.syringe { position: relative; height: 22px; margin: 16px 4px 4px; border: 2px solid #64b5f6aa; border-radius: 4px 10px 10px 4px; background: #04080f; overflow: hidden; }
+.syringe-fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #2196f3, #00bcd4); transition: width 0.3s; }
+.syringe-ticks { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 1px), #ffffff40 calc(10% - 1px), #ffffff40 10%); }
+.syringe-scale { display: flex; justify-content: space-between; font-size: 9px; color: var(--muted); padding: 0 4px; }
+.calc-steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.calc-steps li { counter-increment: st; display: flex; gap: 10px; font-size: 12px; color: var(--text); line-height: 1.5; }
+.calc-steps li::before { content: counter(st); flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--blue-dim); border: 1px solid var(--blue); color: var(--blue-light); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+/* stack builder */
+.goal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.goal-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 10px; text-align: left; cursor: pointer; color: var(--text); font-family: 'Inter', sans-serif; transition: all 0.2s; }
+.goal-btn .gi { font-size: 20px; display: block; margin-bottom: 4px; }
+.goal-btn b { font-size: 12px; display: block; color: var(--white); }
+.goal-btn small { font-size: 10px; color: var(--muted); }
+.goal-btn.active, .goal-btn:hover { border-color: var(--blue); background: #2196f31f; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; margin: 12px 0 4px; }
+.seg button { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; padding: 7px 12px; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; }
+.seg button.active { background: var(--blue); color: var(--white); }
+.plan { margin-top: 16px; }
+.plan-head { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+.plan-head b { color: var(--white); }
+.step { display: flex; gap: 12px; }
+.step-rail { display: flex; flex-direction: column; align-items: center; width: 34px; flex-shrink: 0; }
+.step-num { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #2196f3, #00bcd4); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; }
+.step-line { flex: 1; width: 2px; background: linear-gradient(#2196f3, #1a2a40); margin: 4px 0; }
+.step:last-child .step-line { display: none; }
+.step-card { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+.step-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.step-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--white); font-size: 15px; }
+.step-week { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--cyan); }
+.step-role { font-size: 11px; color: var(--blue-light); margin: 2px 0 8px; }
+.step-k { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.step-v { font-size: 12px; color: var(--text); line-height: 1.55; margin-top: 2px; }
+.step-opt { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--amber); border: 1px solid #ffab4055; border-radius: 4px; padding: 1px 6px; margin-left: 6px; }
+.gap-pill { margin: -4px 0 12px 46px; font-size: 10px; color: var(--muted); }
+.gap-pill b { color: var(--blue-light); }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.pick { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; font-size: 12px; color: var(--text); cursor: pointer; user-select: none; }
+.pick input { accent-color: #2196f3; width: 15px; height: 15px; }
+.pick.on { border-color: var(--blue); background: #2196f31f; }
+/* info lists */
+.info-section h3 { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); margin: 18px 0 8px; }
+.info-section h3:first-child { margin-top: 0; }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q { width: 100%; background: none; border: none; text-align: left; color: var(--white); font-size: 13px; font-weight: 600; padding: 13px 26px 13px 0; cursor: pointer; position: relative; font-family: 'Inter', sans-serif; line-height: 1.4; }
+.faq-q::after { content: '+'; position: absolute; right: 2px; top: 11px; color: var(--blue-light); font-size: 18px; font-weight: 400; }
+.faq-item.open .faq-q::after { content: '−'; }
+.faq-a { display: none; font-size: 12px; color: var(--muted); line-height: 1.7; padding: 0 0 14px; }
+.faq-item.open .faq-a { display: block; }
+.updated { color: var(--muted2); }
+@media (min-width: 900px) { .panel { max-width: 860px; margin-left: auto; margin-right: auto; } }
+
 /* ── HIDE/SHOW ── */
 .hidden { display: none !important; }
 
@@ -600,6 +677,15 @@ body::after {
   </div>
 </div>
 
+<div class="view-nav" id="viewNav">
+  <button class="view-btn active" data-view="peptides" onclick="showView('peptides',this)">📚 Peptides</button>
+  <button class="view-btn" data-view="stack" onclick="showView('stack',this)">🧱 Stack Builder</button>
+  <button class="view-btn" data-view="calc" onclick="showView('calc',this)">🧮 Calculator</button>
+  <button class="view-btn" data-view="store" onclick="showView('store',this)">❄️ Storage & Handling</button>
+  <button class="view-btn" data-view="faq" onclick="showView('faq',this)">❓ FAQ</button>
+</div>
+
+<div class="view active" id="view-peptides">
 <div class="filter-bar" id="filterBar">
   <button class="filter-btn active" onclick="filterCat('all', this)">All</button>
   <button class="filter-btn" onclick="filterCat('growth', this)">Growth Hormone</button>
@@ -614,6 +700,7 @@ body::after {
 <div class="stats-bar">
   <div class="stat">Peptides: <span id="visibleCount">20</span></div>
   <div class="stat">Tap card to expand</div>
+  <div class="stat updated" style="margin-left:auto">Updated 18 Dec 2026</div>
 </div>
 
 <div class="grid" id="cardGrid">
@@ -2911,10 +2998,132 @@ body::after {
 </div>
 
 </div><!-- end grid -->
+</div><!-- end view-peptides -->
+
+<!-- ═══════════ CALCULATOR ═══════════ -->
+<div class="view" id="view-calc">
+  <div class="panel">
+    <h2>🧮 Reconstitution Calculator</h2>
+    <p class="sub">Pick a peptide and everything is filled in for you: a common vial size, how much bacteriostatic water to add, and a typical dose from its card. You get exactly how many units to draw on a standard insulin syringe. Every field is editable, so match it to the label on your own vial.</p>
+    <div class="field"><label for="calcPep">Peptide</label><select id="calcPep" onchange="calcPreset()"></select></div>
+    <div class="field-row">
+      <div class="field"><label for="calcVial">Peptide in vial (mg)</label><input id="calcVial" type="number" min="0" step="any" inputmode="decimal" oninput="calcRun()"></div>
+      <div class="field"><label for="calcWater">Water added (ml)</label><input id="calcWater" type="number" min="0" step="any" inputmode="decimal" oninput="calcRun()"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="calcDose">Dose per injection</label><div class="dose-wrap"><input id="calcDose" type="number" min="0" step="any" inputmode="decimal" oninput="calcRun()"><select id="calcDoseUnit" onchange="calcRun()"><option value="mcg">mcg</option><option value="mg">mg</option></select></div></div>
+      <div class="field"><label for="calcSyr">Syringe</label><select id="calcSyr" onchange="calcRun()"><option value="100">1ml (100 units)</option><option value="50">0.5ml (50 units)</option><option value="30">0.3ml (30 units)</option></select></div>
+    </div>
+    <div class="calc-result">
+      <div class="calc-units" id="calcUnits">–<small>units</small></div>
+      <div class="calc-line" id="calcLine">Fill in the fields above</div>
+      <div class="syringe"><div class="syringe-fill" id="calcFill" style="width:0"></div><div class="syringe-ticks"></div></div>
+      <div class="syringe-scale" id="calcScale"></div>
+      <div class="calc-stats">
+        <div class="calc-stat"><b id="calcConc">–</b><span>Strength per ml</span></div>
+        <div class="calc-stat"><b id="calcPer10">–</b><span>Per 10 units</span></div>
+        <div class="calc-stat"><b id="calcDoses">–</b><span>Doses per vial</span></div>
+      </div>
+    </div>
+    <div class="note-box" id="calcNote" style="display:none"></div>
+    <div class="info-section" style="margin-top:18px">
+      <h3>How to Mix a Vial</h3>
+      <ol class="calc-steps">
+        <li>Wash your hands. Wipe the vial top and the water vial top with an alcohol swab and let them dry.</li>
+        <li>Draw the amount of bacteriostatic water shown above into a fresh syringe.</li>
+        <li>Push the needle into the peptide vial at an angle and let the water run slowly down the inside wall. Don't spray it straight onto the powder.</li>
+        <li>Swirl gently or roll between your palms until it is clear. Never shake it.</li>
+        <li>Label the vial with the date and its strength (shown above), then store it in the fridge.</li>
+        <li>To dose, draw up to the number of units shown, tap out air bubbles, and inject subcutaneously.</li>
+      </ol>
+      <div class="note-box">"Units" are the markings on a U-100 insulin syringe: 100 units = 1ml. Presets are common vial sizes and typical doses from each card, many of them anecdotal. Always check them against your own vial label. Selank and Semax are nasal sprays, so they aren't in the calculator.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ STACK BUILDER ═══════════ -->
+<div class="view" id="view-stack">
+  <div class="panel">
+    <h2>🧱 Stack Builder</h2>
+    <p class="sub">The golden rule: <b style="color:#fff">never start several peptides on the same day.</b> Add one at a time, give each one time to settle, and only add the next when you know how your body responds. If anything feels off, you'll know exactly which peptide caused it. Pick a goal for a ready-made plan in the right order, or build your own and the builder will put it in order for you.</p>
+    <div class="seg"><button class="active" onclick="stackMode('goal',this)">Pick a goal</button><button onclick="stackMode('custom',this)">Build my own</button></div>
+    <div id="stackGoalWrap">
+      <div class="goal-grid" id="goalGrid" style="margin-top:10px"></div>
+      <div class="seg" id="levelSeg"><button class="active" onclick="stackLevel('beginner',this)">Beginner (core steps)</button><button onclick="stackLevel('full',this)">Full stack (+ optional)</button></div>
+    </div>
+    <div id="stackCustomWrap" style="display:none">
+      <p class="sub" style="margin:12px 0 10px">Tick the peptides you're interested in. The builder orders them, spaces them out, explains why, and flags any that clash.</p>
+      <div class="pick-grid" id="pickGrid"></div>
+    </div>
+    <div class="plan" id="stackPlan"></div>
+    <div class="info-section">
+      <h3>Stacking Rules That Never Change</h3>
+      <ul class="tip-list">
+        <li><span>One new peptide at a time, with at least 2 weeks before the next. <span class="ev">Anecdotal</span></span></li>
+        <li><span>Start each new peptide at the low end of its dose range, then work up. <span class="ev">Anecdotal</span></span></li>
+        <li><span>If a side effect appears, pause the most recently added peptide first. <span class="ev">Anecdotal</span></span></li>
+        <li><span>Don't double up on the same mechanism (two GHRHs, two copper peptides at full dose, two melanocortins). <span class="ev">Mechanism</span></span></li>
+        <li><span>Keep a simple diary: dose, time, sleep, energy, anything unusual. It makes every decision easier. <span class="ev">Anecdotal</span></span></li>
+        <li><span>Run the whole stack on the same cycle where you can, so the off-weeks line up. <span class="ev">Anecdotal</span></span></li>
+      </ul>
+      <div class="warn-box"><strong>Before Stacking</strong>Stacks multiply effects and side effects. Anyone with a cancer history, heart condition or on regular medication should speak with a clinician first.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ STORAGE ═══════════ -->
+<div class="view" id="view-store">
+  <div class="panel info-section">
+    <h2>❄️ Storage & Handling</h2>
+    <p class="sub">Peptides are delicate. Stored right, they keep their full strength. Stored wrong, you're injecting something that has quietly stopped working.</p>
+    <h3>Before Mixing (Powder)</h3>
+    <ul class="tip-list">
+      <li><span>Keep unopened powder vials in the fridge (2–8°C). For storage beyond a few months, the freezer (−20°C) is best. <span class="ev">General guidance</span></span></li>
+      <li><span>Keep them in the box, away from light and heat. Never leave them in a car or on a windowsill. <span class="ev">General guidance</span></span></li>
+      <li><span>Let a vial reach room temperature before opening it, so condensation doesn't form inside. <span class="ev">General guidance</span></span></li>
+    </ul>
+    <h3>After Mixing</h3>
+    <ul class="tip-list">
+      <li><span>Always store mixed vials and pens in the fridge (2–8°C), never in the door where the temperature swings. <span class="ev">General guidance</span></span></li>
+      <li><span>Mixed with bacteriostatic water, most peptides are used within about 4 weeks. <span class="ev">General guidance</span></span></li>
+      <li><span>Don't freeze a mixed vial. Freezing and thawing can break down the peptide. <span class="ev">General guidance</span></span></li>
+      <li><span>Never shake. Swirl or roll gently. <span class="ev">General guidance</span></span></li>
+      <li><span>Label every vial with the peptide, the date mixed and its strength (the calculator gives you this). <span class="ev">General guidance</span></span></li>
+    </ul>
+    <h3>Water</h3>
+    <ul class="tip-list">
+      <li><span>Use bacteriostatic water (contains 0.9% benzyl alcohol) for anything you'll draw from more than once. It stops bacteria growing between doses. <span class="ev">General guidance</span></span></li>
+      <li><span>Sterile water has no preservative, so it is only for single-use mixing. <span class="ev">General guidance</span></span></li>
+    </ul>
+    <h3>Injecting Cleanly</h3>
+    <ul class="tip-list">
+      <li><span>Fresh needle every time. Wipe the vial top with an alcohol swab before each draw. <span class="ev">General guidance</span></span></li>
+      <li><span>Subcutaneous means into the fat just under the skin: belly (5cm away from the navel), love handles or outer thigh. Pinch, insert at 45–90°, inject slowly. <span class="ev">General guidance</span></span></li>
+      <li><span>Rotate sites so the same spot isn't used twice in a row. <span class="ev">General guidance</span></span></li>
+      <li><span>Used needles go straight into a sharps bin. Pharmacies and councils can usually take full bins. <span class="ev">General guidance</span></span></li>
+    </ul>
+    <h3>Travel</h3>
+    <ul class="tip-list">
+      <li><span>Use a small insulated cool bag with an ice pack, and keep the vials from touching the ice directly. <span class="ev">General guidance</span></span></li>
+      <li><span>Short trips at room temperature are usually fine for mixed vials. Get them back in the fridge as soon as possible. <span class="ev">Anecdotal</span></span></li>
+    </ul>
+    <div class="warn-box"><strong>When to Bin It</strong>Throw a vial away if the liquid turns cloudy, has floating particles or changes colour (GHK-Cu and AHK-Cu are naturally blue; that's normal), or if it has been mixed longer than about 4 weeks.</div>
+  </div>
+</div>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<div class="view" id="view-faq">
+  <div class="panel">
+    <h2>❓ FAQ</h2>
+    <p class="sub" style="margin-bottom:4px">The questions everyone asks when they start.</p>
+    <div id="faqList"></div>
+  </div>
+</div>
+
 
 <div class="disclaimer">
   For research and educational reference only. Not for human consumption. Not medical advice.<br>
-  Twelve's Peptide Guide.
+  Twelve's Peptide Guide · Last updated 18 December 2026.
   <div class="copyright">© 2026 Twelve's Peptide Guide. All rights reserved. Content may not be copied, reproduced or republished without permission.</div>
 </div>
 <div class="watermark">© Twelve's Peptide Guide</div>
@@ -2973,6 +3182,246 @@ document.addEventListener('copy', e => {
   e.clipboardData.setData('text/plain', sel + "\n\nSource: Twelve's Peptide Guide, " + location.origin + "/ (© 2026, all rights reserved)");
   e.preventDefault();
 });
+
+// ── VIEWS ──
+function showView(id, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + id));
+  document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b === btn || b.dataset.view === id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.getElementById('searchInput').addEventListener('focus', () => {
+  if (!document.getElementById('view-peptides').classList.contains('active')) showView('peptides');
+});
+
+// ── CALCULATOR ──
+const CALC = [
+  // name, vial mg, water ml, dose, unit, note
+  ['CJC-1295 (No DAC) + Ipamorelin', 10, 2, 528, 'mcg', 'Assumes a 10mg blend vial (5mg + 5mg). 528mcg is the starter dose on the card.'],
+  ['GHK-Cu', 50, 5, 2, 'mg', 'Morning dose on the card is 1.82–2.27mg; evening 0.91–1.36mg.'],
+  ['AHK-Cu', 50, 5, 1, 'mg', 'Anecdotal 1–2mg daily. Count total copper if also using GHK-Cu.'],
+  ['BPC-157', 10, 2, 500, 'mcg', 'Loading dose. Maintenance is 250–500mcg.'],
+  ['TB-500', 10, 2, 2.5, 'mg', 'Loading dose, twice weekly.'],
+  ['Wolverine Stack (BPC-157 + TB-500)', 20, 2, 1000, 'mcg', 'Assumes a 10mg + 10mg blend. 1000mcg of blend = 500mcg of each.'],
+  ['KPV', 10, 2, 500, 'mcg', '500mcg SubQ daily. Anecdotal.'],
+  ['MOTS-C', 10, 1, 5, 'mg', '1ml of water keeps a 5mg dose to half a syringe.'],
+  ['Tesamorelin', 10, 2, 1, 'mg', 'Standard 1mg daily before bed.'],
+  ['Retatrutide', 10, 2, 0.5, 'mg', 'Start dose. Titrate slowly to 1–2mg weekly.'],
+  ['PT-141', 10, 2, 0.5, 'mg', 'First-time dose. Standard is 1mg.'],
+  ['Melanotan 1', 10, 2, 0.25, 'mg', 'Test dose. Anecdotal loading is 0.5–1mg.'],
+  ['Epithalon', 50, 2.5, 10, 'mg', '10mg daily for the 10-day course.'],
+  ['NAD+', 500, 5, 100, 'mg', 'SubQ doses are usually split. The card\'s 500mg total is typically an IV dose.'],
+  ['Glutathione', 600, 3, 150, 'mg', 'Clinic SubQ range is ~100–200mg, 2–3x weekly.'],
+  ['Custom (enter your own)', '', '', '', 'mcg', 'Enter the numbers from your own vial label.'],
+];
+function fmt(n, d) { return (Math.round(n * Math.pow(10, d)) / Math.pow(10, d)).toString(); }
+function calcPreset() {
+  const c = CALC[document.getElementById('calcPep').value];
+  document.getElementById('calcVial').value = c[1];
+  document.getElementById('calcWater').value = c[2];
+  document.getElementById('calcDose').value = c[3];
+  document.getElementById('calcDoseUnit').value = c[4];
+  const n = document.getElementById('calcNote'); n.textContent = c[5]; n.style.display = 'block';
+  calcRun();
+}
+function calcRun() {
+  const vial = parseFloat(document.getElementById('calcVial').value);
+  const water = parseFloat(document.getElementById('calcWater').value);
+  let dose = parseFloat(document.getElementById('calcDose').value);
+  const unit = document.getElementById('calcDoseUnit').value;
+  const syr = parseInt(document.getElementById('calcSyr').value, 10);
+  const U = document.getElementById('calcUnits'), L = document.getElementById('calcLine');
+  document.getElementById('calcScale').innerHTML = [0, .25, .5, .75, 1].map(f => '<span>' + Math.round(syr * f) + '</span>').join('');
+  if (!(vial > 0 && water > 0 && dose > 0)) {
+    U.innerHTML = '–<small>units</small>'; L.textContent = 'Fill in the fields above';
+    ['calcConc', 'calcPer10', 'calcDoses'].forEach(i => document.getElementById(i).textContent = '–');
+    document.getElementById('calcFill').style.width = '0'; return;
+  }
+  const doseMg = unit === 'mcg' ? dose / 1000 : dose;
+  const mgPerMl = vial / water;
+  const ml = doseMg / mgPerMl;
+  const units = ml * 100;
+  U.innerHTML = fmt(units, 1) + '<small>units</small>';
+  let line = 'Draw to the ' + fmt(units, 1) + ' mark = ' + fmt(ml, 3) + 'ml';
+  if (units > syr) line = 'More than one ' + syr + '-unit syringe: ' + Math.ceil(units / syr) + ' draws (' + fmt(ml, 2) + 'ml total). Add less water to concentrate it.';
+  else if (units < 2) line = 'Very small volume. Add more water to make it easier to measure.';
+  L.textContent = line;
+  document.getElementById('calcFill').style.width = Math.min(100, units / syr * 100) + '%';
+  document.getElementById('calcConc').textContent = mgPerMl >= 1 ? fmt(mgPerMl, 2) + 'mg' : fmt(mgPerMl * 1000, 0) + 'mcg';
+  const per10 = mgPerMl / 10;
+  document.getElementById('calcPer10').textContent = per10 >= 1 ? fmt(per10, 2) + 'mg' : fmt(per10 * 1000, 0) + 'mcg';
+  document.getElementById('calcDoses').textContent = fmt(Math.floor(vial / doseMg * 10) / 10, 1);
+}
+(function () {
+  const sel = document.getElementById('calcPep');
+  sel.innerHTML = CALC.map((c, i) => '<option value="' + i + '">' + c[0] + '</option>').join('');
+  sel.value = 3; calcPreset();
+})();
+
+// ── STACK BUILDER: GOAL PLANS ──
+// step: [peptide, week, role, whyNow, checkpoint, optional?]
+const GOALS = {
+  recovery: { icon: '🩹', name: 'Injury & Recovery', tag: 'Tendons, joints, muscle',
+    intro: 'Built to heal a specific injury first, then speed up recovery across the whole body.', cycle: '12 weeks on / 4 weeks off',
+    steps: [
+      ['BPC-157', 0, 'Foundation · local repair', 'Starts first because it targets the injury site directly, also supports the gut, and is one of the easiest peptides to tolerate. It gives you a clean baseline.', 'By week 2: less pain under load and smoother joints. Once it feels routine, move on.'],
+      ['TB-500', 2, 'Systemic repair · flexibility', 'Adds body-wide tissue repair on top of BPC-157\'s local work. Introduced second so any head rush or tiredness from loading doses is clearly from TB-500.', 'By week 4: better range of motion and less soreness. If both are going well, you can switch to a single Wolverine pen to simplify.'],
+      ['GHK-Cu', 5, 'Collagen remodelling', 'Joins once healing is under way, to rebuild collagen in tendons, ligaments and skin. The evening dose lines up with overnight repair.', 'By week 8: scar tissue softening and skin quality improving.', true],
+      ['KPV', 8, 'Inflammation control', 'Only if inflammation or gut issues linger. It calms inflammatory signalling and pairs naturally with BPC-157.', 'Calmer digestion and less background inflammation within 2–3 weeks.', true],
+    ], avoid: 'Don\'t run a Wolverine pen and separate BPC-157 / TB-500 at the same time: it doubles the dose.' },
+  recomp: { icon: '💪', name: 'Muscle & Recomp', tag: 'Build muscle, lose fat',
+    intro: 'Prepares the joints, then adds a clean growth hormone pulse, then boosts endurance and fat burning.', cycle: '12–16 weeks, then a break',
+    steps: [
+      ['BPC-157', 0, 'Joint armour', 'Goes first so tendons and joints are ready for heavier training. It also increased GH receptor expression in lab studies, setting up the next step.', 'Training feels smoother and recovery faster within 2 weeks.'],
+      ['CJC-1295 (No DAC) + Ipamorelin', 2, 'Growth hormone pulse', 'The main muscle and recovery driver. Added alone so you can judge its effect on sleep, appetite and water retention clearly. It needs the 2-hour fasting window, so build that habit first.', 'By week 5: deeper sleep, vivid dreams, fuller muscles. Watch for numb hands or acne; drop the dose if they appear.'],
+      ['MOTS-C', 5, 'Endurance · fat oxidation', 'Added once the GH pulse is settled. Fasted morning doses push fat burning and endurance while CJC/Ipamorelin drives repair overnight.', 'By week 8: longer sessions, stronger last sets, leaner waist.'],
+      ['GHK-Cu', 8, 'Skin & connective tissue', 'Optional finish: rapid body changes stress skin and connective tissue, and GHK-Cu supports collagen through it.', 'Better skin quality and joint comfort over the following weeks.', true],
+    ], avoid: 'Don\'t add Tesamorelin on top of CJC-1295: both are GHRHs. Pick one. Avoid Retatrutide on a muscle-building phase, because appetite suppression works against a calorie surplus.' },
+  fatloss: { icon: '🔥', name: 'Fat Loss', tag: 'Maximum fat loss, keep muscle',
+    intro: 'Leads with the strongest fat-loss compound, then adds support to keep energy up and muscle on.', cycle: 'Retatrutide continuous with titration; others 12 weeks on / 4 off',
+    steps: [
+      ['Retatrutide', 0, 'Primary fat-loss driver', 'The biggest lever, so it goes first. Each dose step-up can bring nausea, so it needs a full 4 weeks alone to settle before anything else joins.', 'By week 4: appetite clearly lower, food noise gone, scale moving. Tolerating the current dose comfortably.'],
+      ['MOTS-C', 4, 'Energy in a deficit', 'A calorie deficit can drain training energy. MOTS-C supports endurance and fat oxidation, and keeps sessions productive.', 'By week 7: steadier energy on low-calorie days and better training output.'],
+      ['Tesamorelin', 8, 'Visceral fat · lean mass', 'Targets the deep belly fat and helps preserve lean mass during rapid weight loss. Added last, at bedtime, once the routine is stable.', 'By week 14: waist dropping faster than weight, and strength holding.', true],
+      ['5-Amino-1MQ', 12, 'Fat-cell metabolism', 'Optional and experimental. Only for experienced users, after everything else is dialled in.', 'Track waist weekly.', true],
+    ], avoid: 'Avoid CJC/Ipamorelin here: it raises appetite and fights Retatrutide. Protein (2g/kg) and lifting 2–4x a week are non-negotiable to keep muscle.' },
+  skin: { icon: '✨', name: 'Skin & Hair', tag: 'Glow, collagen, density',
+    intro: 'Collagen first, then a dedicated hair peptide, then brightness.', cycle: '12 weeks on / 4 weeks off',
+    steps: [
+      ['GHK-Cu', 0, 'Collagen & skin quality', 'The cornerstone: collagen, firmness, scar softening and hair support. Starts first because the copper peptides need to be dosed together carefully.', 'By week 3: visible glow and smoother skin texture.'],
+      ['AHK-Cu', 3, 'Hair follicle support', 'The targeted hair peptide. When it comes in, lower the GHK-Cu dose so the two together stay under about 4mg of copper peptide a day.', 'Shedding drops over weeks 6–10, then thicker roots.'],
+      ['Glutathione', 6, 'Brightness · antioxidant', 'Adds clarity and an even tone on top of collagen work. Lower risk, so it slots in easily.', 'By week 10: brighter, clearer, more even skin.', true],
+      ['TB-500', 9, 'Hair (systemic)', 'Optional for hair-focused users. It activates follicle stem cells body-wide.', 'Hairline photos every 4 weeks.', true],
+    ], avoid: 'Copper load: GHK-Cu + AHK-Cu together should stay under about 4mg a day. If tanning is a goal, run Melanotan 1 as a separate cycle, never alongside PT-141.' },
+  mind: { icon: '🧠', name: 'Focus & Mood', tag: 'Calm, focus, memory',
+    intro: 'Calm the baseline first, then sharpen focus on top of it.', cycle: '2–4 week courses with breaks',
+    steps: [
+      ['Selank', 0, 'Calm baseline', 'Starts first to lower background anxiety and mental noise. Focus tools work far better on a calm mind, and Selank also takes the edge off Semax later.', 'By week 2: calmer under pressure, fewer racing thoughts.'],
+      ['Semax', 2, 'Focus & learning', 'Added on top for sharper focus and recall. Morning doses only, so sleep isn\'t affected.', 'By week 4: longer focused work blocks and quicker recall.'],
+      ['Tesamorelin', 5, 'Cognition (trial-backed)', 'Optional. Improved verbal memory and executive function in trials, with fat-loss benefits on top.', 'Measured over 6–10 weeks.', true],
+    ], avoid: 'Dihexa is experimental and not part of this plan. Don\'t mix Selank with alcohol or sedatives.' },
+  longevity: { icon: '🧬', name: 'Longevity', tag: 'Energy, cell health',
+    intro: 'Fuel the cells first, then improve metabolism, then layer in short anti-ageing courses.', cycle: 'Blocks of 8–12 weeks; Epithalon 10 days every 3 months',
+    steps: [
+      ['NAD+', 0, 'Cellular energy', 'Starts first because it fuels everything else: mitochondria, DNA repair and sirtuins. Its early flushing settles before anything else joins.', 'By week 3: steadier energy and clearer thinking.'],
+      ['MOTS-C', 3, 'Metabolic health', 'Builds on NAD+ by improving how cells burn fuel. The two are a natural pair.', 'By week 6: better endurance and steadier energy.'],
+      ['Epithalon', 6, 'Telomere course', 'A short 10-day course, not a daily add-on. Easy to slot in once the base is stable, then repeat every 3 months.', 'Deeper sleep and vivid dreams during the course.'],
+      ['Glutathione', 9, 'Antioxidant defence', 'Optional finisher for antioxidant and liver support.', 'Better recovery and clearer skin.', true],
+    ], avoid: 'FOXO4-DRI is research-only and not part of this plan.' },
+  gut: { icon: '🌿', name: 'Gut Health', tag: 'Bloating, lining, inflammation',
+    intro: 'Rebuild the gut lining first, then calm the inflammation.', cycle: '8–12 weeks on / 4 weeks off',
+    steps: [
+      ['BPC-157', 0, 'Gut lining repair', 'Originally derived from a stomach protein. It repairs the lining and supports the gut-brain axis, so it leads.', 'By week 3: less bloating and cleaner digestion.'],
+      ['KPV', 2, 'Inflammation control', 'Adds targeted anti-inflammatory action. BPC-157 rebuilds, KPV calms: the classic gut pairing.', 'By week 5: steadier day-to-day gut comfort.'],
+      ['Glutathione', 6, 'Antioxidant support', 'Optional, for liver and antioxidant support once the gut has settled.', 'Better energy and recovery.', true],
+    ], avoid: 'Never stop prescribed IBD or colitis medication to use these.' },
+};
+
+// ── STACK BUILDER: CUSTOM ORDER DATA ──
+// name: [rank, gap weeks before next, role, why it sits here]
+const PEP = {
+  'BPC-157': [1, 2, 'Foundation repair', 'Best tolerated and supports joints and gut, so it makes the ideal first peptide.'],
+  'KPV': [2, 2, 'Inflammation control', 'Gentle and anti-inflammatory. Pairs naturally with early repair work.'],
+  'TB-500': [3, 2, 'Systemic repair', 'Builds on local repair with body-wide recovery.'],
+  'Wolverine Stack (BPC-157 + TB-500)': [3, 2, 'Combined repair', 'Covers local and systemic repair in one pen.'],
+  'NAD+': [4, 3, 'Cellular energy', 'Fuels the cells. Its early flushing should settle before more is added.'],
+  'Retatrutide': [5, 4, 'Fat loss', 'Strong compound with dose step-ups. It needs 4 weeks alone to settle.'],
+  'CJC-1295 (No DAC) + Ipamorelin': [6, 3, 'GH pulse', 'Big effect on sleep, appetite and water. Give it 3 weeks to read clearly.'],
+  'Tesamorelin': [6, 3, 'GH pulse · visceral fat', 'Bedtime GHRH. Give it 3 weeks to read clearly.'],
+  'MOTS-C': [7, 2, 'Metabolic', 'Layers fat oxidation and endurance on an established base.'],
+  'GHK-Cu': [8, 2, 'Collagen', 'Low-risk add-on for skin and connective tissue.'],
+  'AHK-Cu': [9, 2, 'Hair', 'Comes after GHK-Cu so copper totals can be balanced.'],
+  'Glutathione': [10, 2, 'Antioxidant', 'Easy, low-risk finisher.'],
+  'Selank': [11, 2, 'Calm', 'Calm baseline before any focus peptide.'],
+  'Semax': [12, 2, 'Focus', 'Sharper focus on top of a calm base.'],
+  'Melanotan 1': [13, 2, 'Tanning', 'Best added once the core stack is stable, so early nausea is easy to identify.'],
+  'Epithalon': [14, 0, 'Telomere course', '10-day course. Slot it in once everything else is stable.'],
+  '5-Amino-1MQ': [15, 2, 'Experimental', 'Experimental. Added late, once everything else is well tolerated.'],
+  'Dihexa': [16, 2, 'Experimental', 'Experimental. Last in line, if at all.'],
+  'FOXO4-DRI': [17, 0, 'Research only', 'Research-only. Not recommended for a stack.'],
+  'PT-141': [99, 0, 'As needed', 'Not a daily peptide. Test it on its own on a free evening, not on the day you add anything else.'],
+};
+const CLASHES = [
+  [['CJC-1295 (No DAC) + Ipamorelin', 'Tesamorelin'], 'CJC-1295 and Tesamorelin are both GHRHs. Pick one. Tesamorelin + Ipamorelin covers both jobs.'],
+  [['GHK-Cu', 'AHK-Cu'], 'Two copper peptides: keep the combined dose under about 4mg a day.'],
+  [['Wolverine Stack (BPC-157 + TB-500)', 'BPC-157'], 'The Wolverine pen already contains BPC-157. Running both doubles the dose.'],
+  [['Wolverine Stack (BPC-157 + TB-500)', 'TB-500'], 'The Wolverine pen already contains TB-500. Running both doubles the dose.'],
+  [['PT-141', 'Melanotan 1'], 'PT-141 and Melanotan 1 hit the same receptors. Don\'t combine them.'],
+  [['Retatrutide', 'CJC-1295 (No DAC) + Ipamorelin'], 'Retatrutide suppresses appetite while CJC/Ipamorelin raises it. They pull in opposite directions.'],
+];
+
+let curGoal = 'recovery', curLevel = 'beginner';
+function stepHTML(i, name, week, role, why, check, opt) {
+  return '<div class="step"><div class="step-rail"><div class="step-num">' + i + '</div><div class="step-line"></div></div>' +
+    '<div class="step-card"><div class="step-top"><span class="step-name">' + name + (opt ? '<span class="step-opt">Optional</span>' : '') + '</span>' +
+    '<span class="step-week">' + week + '</span></div><div class="step-role">' + role + '</div>' +
+    '<div class="step-k">Why this order</div><div class="step-v">' + why + '</div>' +
+    (check ? '<div class="step-k">Before adding the next one</div><div class="step-v">' + check + '</div>' : '') + '</div></div>';
+}
+function renderGoal() {
+  const g = GOALS[curGoal];
+  const steps = g.steps.filter(s => curLevel === 'full' || !s[5]);
+  let h = '<div class="plan-head"><b>' + g.icon + ' ' + g.name + '</b>: ' + g.intro + '<br>Cycle: <b>' + g.cycle + '</b> · ' + steps.length + ' peptides over ' + (steps[steps.length - 1][1] + 2) + '+ weeks</div>';
+  steps.forEach((s, i) => {
+    if (i > 0) h += '<div class="gap-pill">⏱ Wait <b>' + (s[1] - steps[i - 1][1]) + ' weeks</b> before adding</div>';
+    h += stepHTML(i + 1, s[0], s[1] === 0 ? 'Start · Week 0' : 'Add at week ' + s[1], s[2], s[3], i < steps.length - 1 ? s[4] : s[4] + ' Full stack is now running.', s[5]);
+  });
+  h += '<div class="warn-box"><strong>Avoid In This Stack</strong>' + g.avoid + '</div>';
+  h += '<div class="note-box">Week timings and orders are anecdotal community practice, built on the one-at-a-time rule. Doses for each peptide are on its card and in the calculator.</div>';
+  document.getElementById('stackPlan').innerHTML = h;
+}
+function renderCustom() {
+  const chosen = [...document.querySelectorAll('#pickGrid input:checked')].map(i => i.value);
+  document.querySelectorAll('#pickGrid .pick').forEach(p => p.classList.toggle('on', p.querySelector('input').checked));
+  if (!chosen.length) { document.getElementById('stackPlan').innerHTML = '<div class="plan-head">Tick at least one peptide to build your plan.</div>'; return; }
+  const daily = chosen.filter(n => PEP[n][0] < 99).sort((a, b) => PEP[a][0] - PEP[b][0]);
+  const asNeeded = chosen.filter(n => PEP[n][0] === 99);
+  let week = 0, h = '<div class="plan-head"><b>Your stack, in order</b>: ' + daily.length + ' peptide' + (daily.length === 1 ? '' : 's') + ', introduced one at a time.</div>';
+  daily.forEach((n, i) => {
+    if (i > 0) { const gap = Math.max(2, PEP[daily[i - 1]][1]); week += gap; h += '<div class="gap-pill">⏱ Wait <b>' + gap + ' weeks</b> before adding</div>'; }
+    h += stepHTML(i + 1, n, week === 0 ? 'Start · Week 0' : 'Add at week ' + week, PEP[n][2], PEP[n][3], i < daily.length - 1 ? 'Settled on the current dose with no new side effects.' : 'Full stack is now running.');
+  });
+  if (asNeeded.length) h += '<div class="note-box"><b>As needed:</b> ' + PEP['PT-141'][3] + '</div>';
+  const warns = CLASHES.filter(c => c[0].every(x => chosen.includes(x))).map(c => c[1]);
+  if (daily.length > 4) warns.push('That\'s ' + daily.length + ' peptides. Most people get the best results from 2–4. Consider trimming to the ones that match your main goal.');
+  if (chosen.some(n => ['Dihexa', 'FOXO4-DRI', '5-Amino-1MQ'].includes(n))) warns.push('Your stack includes an experimental compound with no established human dose. It has been placed last.');
+  if (warns.length) h += '<div class="warn-box"><strong>Heads Up</strong>' + warns.join('<br><br>') + '</div>';
+  document.getElementById('stackPlan').innerHTML = h;
+}
+function stackMode(m, btn) {
+  btn.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+  document.getElementById('stackGoalWrap').style.display = m === 'goal' ? '' : 'none';
+  document.getElementById('stackCustomWrap').style.display = m === 'custom' ? '' : 'none';
+  m === 'goal' ? renderGoal() : renderCustom();
+}
+function stackLevel(l, btn) { curLevel = l; btn.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn)); renderGoal(); }
+function pickGoal(k, btn) { curGoal = k; document.querySelectorAll('.goal-btn').forEach(b => b.classList.toggle('active', b === btn)); renderGoal(); }
+(function () {
+  document.getElementById('goalGrid').innerHTML = Object.entries(GOALS).map(([k, g], i) =>
+    '<button class="goal-btn' + (i === 0 ? ' active' : '') + '" onclick="pickGoal(\'' + k + '\',this)"><span class="gi">' + g.icon + '</span><b>' + g.name + '</b><small>' + g.tag + '</small></button>').join('');
+  document.getElementById('pickGrid').innerHTML = Object.keys(PEP).map(n =>
+    '<label class="pick"><input type="checkbox" value="' + n + '" onchange="renderCustom()">' + n.replace(' (No DAC) + Ipamorelin', '/Ipa').replace('Wolverine Stack (BPC-157 + TB-500)', 'Wolverine Stack') + '</label>').join('');
+  renderGoal();
+})();
+
+// ── FAQ ──
+const FAQ = [
+  ['What are peptides?', 'Short chains of amino acids, the same building blocks as proteins. Many act as signals in the body: telling the pituitary to release growth hormone, switching on repair, or calming inflammation. That targeted signalling is what makes them so interesting.'],
+  ['I\'m a complete beginner. Where do I start?', 'Pick one goal, pick one peptide, and use the Stack Builder\'s first step for that goal. BPC-157 is the most common first peptide because it is easy to tolerate and useful for almost everyone. Use the calculator to get your exact units.'],
+  ['What is bacteriostatic water and why do I need it?', 'Sterile water with 0.9% benzyl alcohol, which stops bacteria growing each time you put a needle in the vial. Peptides come as powder, and you add this water to dissolve them. The calculator tells you how much.'],
+  ['What does "units" mean?', 'The markings on an insulin syringe. On a standard U-100 syringe, 100 units = 1ml, so 10 units = 0.1ml. The calculator converts your dose straight into units so you never have to do the maths.'],
+  ['Where and how do I inject?', 'Subcutaneously, into the fat just under the skin. The belly (about 5cm from the navel), love handles or outer thigh all work. Pinch the skin, insert the needle at 45–90°, inject slowly, and rotate sites each time. See Storage & Handling for the full routine.'],
+  ['Can I start several peptides at once?', 'Don\'t. Add one at a time with at least 2 weeks in between. If something feels off, you\'ll know exactly which peptide caused it, and you\'ll learn what each one actually does for you. The Stack Builder lays out the order.'],
+  ['How soon will I notice something?', 'It depends on the peptide. Some, like PT-141, act within hours. Repair peptides often show results in 1–2 weeks. Hair and collagen take longer. Each card\'s Timeline tab shows what to expect week by week.'],
+  ['Do I need to cycle peptides?', 'Most are run in cycles, such as 12 weeks on and 4 off, to keep the body responsive. The Cycle Length box on each card gives the usual pattern.'],
+  ['What if I miss a dose?', 'Just take the next one at the usual time. Don\'t double up to catch up.'],
+  ['Can I mix two peptides in the same syringe?', 'It\'s best not to unless they\'re sold as a blend (like the Wolverine or CJC/Ipamorelin pens). Separate injections keep dosing accurate and avoid any interaction in the syringe.'],
+  ['Can I drink alcohol on peptides?', 'Alcohol blunts growth hormone release and adds inflammation, so it works against most of these. If you drink, skip GH peptides that night and keep it moderate.'],
+  ['How do I store them?', 'Powder in the fridge or freezer, mixed vials in the fridge, used within about 4 weeks, never shaken or frozen once mixed. Full details are in Storage & Handling.'],
+  ['Why are side effects listed if this is a positive guide?', 'Because knowing what\'s normal (and what isn\'t) is what lets you use peptides confidently. Most side effects are mild and fade as the body adjusts.'],
+];
+document.getElementById('faqList').innerHTML = FAQ.map(f =>
+  '<div class="faq-item"><button class="faq-q" onclick="this.parentElement.classList.toggle(\'open\')">' + f[0] + '</button><div class="faq-a">' + f[1] + '</div></div>').join('');
+
 
 // ── COUNT ──
 function updateCount() {
