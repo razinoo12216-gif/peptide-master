@@ -1,3 +1,6 @@
+import { createHmac } from 'node:crypto';
+import { safeEqual } from './crypto.mjs';
+
 // Each provider can start a payment and later say, from its own server, whether that payment went through.
 // A provider is offered to customers only when its keys are set in Netlify.
 
@@ -79,5 +82,12 @@ const stripe = {
     return s.payment_status === 'paid' && matches ? 'paid' : 'pending';
   },
 };
+
+export function signedByWallid(headers, raw, secret, nowMs) {
+  const ts = headers.get('x-webhook-timestamp') || '';
+  if (!/^\d+$/.test(ts) || Math.abs(nowMs / 1000 - Number(ts)) > 300) return false;
+  const expected = 'sha256=' + createHmac('sha256', secret).update(`${ts}.${raw}`).digest('hex');
+  return safeEqual(expected, headers.get('x-webhook-signature') || '');
+}
 
 export const PROVIDERS = { stripe, wallid };

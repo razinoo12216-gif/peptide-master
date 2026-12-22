@@ -363,6 +363,13 @@ body::after {
   box-shadow: 0 0 24px var(--blue-glow);
 }
 .pay-price { font-size: 24px; font-weight: 700; color: var(--white); }
+.pay-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.pay-option { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.pay-option:has(input:checked) { border-color: var(--blue); background: var(--blue-dim); }
+.pay-option input { flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--blue); }
+.pay-option-name { flex: 1; font-size: 14px; font-weight: 600; color: var(--white); }
+.pay-option-name small { display: block; font-size: 12px; font-weight: 400; color: var(--text); }
+.pay-option .pay-price { font-size: 18px; }
 .pay-sub { font-size: 12px; color: var(--text); line-height: 1.6; margin: 2px 0 12px; }
 .pay-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; color: var(--text); line-height: 1.5; margin-bottom: 12px; cursor: pointer; }
 .pay-consent input { flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--blue); }
@@ -3230,8 +3237,7 @@ async function api(path, data) {
 }
 
 function isUnlocked(id) {
-  const tab = document.querySelector('.tab[data-lock="' + id + '"]');
-  return tab && tab.classList.contains('unlocked');
+  return document.getElementById(id).classList.contains('unlocked');
 }
 
 async function showPayBox(panel) {
@@ -3256,8 +3262,10 @@ async function showPayBox(panel) {
   box.dataset.ready = '1';
   box.innerHTML =
     (c.providers.length ?
-      '<div class="pay-price">' + c.price + '</div>' +
-      '<p class="pay-sub">One-off payment. ' + (c.pricing === 'all' ? 'Opens every premium tab, including new ones as they are added.' : 'Opens this tab for good.') + '</p>' +
+      '<div class="pay-options" role="radiogroup" aria-label="Choose what to buy">' +
+        payOption(panel.dataset.premium, 'tab', c.prices.tab, panel.dataset.premiumName || 'This tab', true) +
+        payOption(panel.dataset.premium, 'all', c.prices.all, 'All premium tabs', false, 'Includes new ones as they are added') +
+      '</div><p class="pay-sub">One-off payment. No subscription.</p>' +
       '<label class="pay-consent"><input type="checkbox"><span>Give me access straight away. I understand that once it opens, I lose my 14-day right to cancel.</span></label>' +
       c.providers.map((p, i) => '<button class="pay-btn' + (i ? ' alt' : '') + '" data-provider="' + p.id + '">' + p.label + '</button>').join('')
       : '<div class="pay-price">Premium</div><p class="pay-sub">Payments open soon.</p>') +
@@ -3272,6 +3280,11 @@ async function showPayBox(panel) {
   });
 }
 
+function payOption(tab, product, price, title, checked, sub) {
+  return '<label class="pay-option"><input type="radio" name="buy-' + tab + '" value="' + product + '"' + (checked ? ' checked' : '') + '>' +
+    '<span class="pay-option-name">' + title + (sub ? '<small>' + sub + '</small>' : '') + '</span><span class="pay-price">' + price + '</span></label>';
+}
+
 function setPayMsg(text) {
   premiumMsg = text;
   document.querySelectorAll('.pay-box .pay-msg').forEach(m => { m.textContent = text; });
@@ -3283,7 +3296,7 @@ async function startPayment(box, tab, btn) {
   buttons.forEach(b => { b.disabled = true; });
   setPayMsg('Opening secure payment…');
   try {
-    location.href = (await api('checkout', { provider: btn.dataset.provider, tab, consent: true })).url;
+    location.href = (await api('checkout', { provider: btn.dataset.provider, tab, product: box.querySelector('.pay-options input:checked').value, consent: true })).url;
   } catch (e) {
     setPayMsg(e.message);
     buttons.forEach(b => { b.disabled = false; });
@@ -3324,7 +3337,11 @@ async function unlockPremium(code, retries = 0) {
       note.querySelectorAll('.pay-code').forEach((s, i) => { s.textContent = out.codes[i]; });
       panel.appendChild(note);
     }
-    document.querySelector('.tab[data-lock="' + id + '"]').classList.add('unlocked');
+    panel.classList.add('unlocked');
+    const tab = document.querySelector('.tab[data-lock="' + id + '"]');
+    if (tab) tab.classList.add('unlocked');
+    // For sections that need setting up once their content arrives
+    panel.dispatchEvent(new CustomEvent('premium-unlocked', { bubbles: true }));
   });
   if (out.status === 'pending' && code && retries > 0) return setTimeout(() => unlockPremium(code, retries - 1), 3000);
   if (code) setPayMsg(UNLOCK_MSG[out.status] || '');
@@ -3332,7 +3349,16 @@ async function unlockPremium(code, retries = 0) {
 
 function openPremiumTab(id) {
   const tab = [...document.querySelectorAll('.tab[data-lock]')].find(t => t.dataset.lock === id);
-  if (!tab) return;
+  if (!tab) {
+    // A premium section that is not on a peptide card
+    const panel = [...document.querySelectorAll('[data-premium]')].find(p => p.dataset.premium === id);
+    const view = panel && panel.closest('.view');
+    if (!view) return;
+    showView(view.id.replace('view-', ''), document.querySelector('.view-btn[data-view="' + view.id.replace('view-', '') + '"]'));
+    showPayBox(panel);
+    panel.scrollIntoView({ block: 'center' });
+    return;
+  }
   const card = tab.closest('.card');
   if (!card.classList.contains('open')) toggleCard(card.querySelector('.card-header'));
   tab.click();

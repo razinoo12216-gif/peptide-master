@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { decryptTab, safeEqual } from './crypto.mjs';
-import { PROVIDERS } from './providers.mjs';
+import { PROVIDERS, signedByWallid } from './providers.mjs';
 
 const DAY = 86400_000;
 const MAX_DEVICES = 5;
@@ -38,7 +38,19 @@ const body = req => req.json().catch(() => ({}));
 /** deps: { env, store, catalog, content, now } */
 export function createPremium({ env, store, catalog, content, now = Date.now }) {
   const open = ids => Object.fromEntries(ids.filter(id => content[id]).map(id => [id, decryptTab(id, content[id], env.PREMIUM_KEY)]));
+  const money = minor => new Intl.NumberFormat('en-GB', { style: 'currency', currency: catalog.currency, trailingZeroDisplay: 'stripIfInteger' }).format(minor / 100);
   const isOwner = code => (env.OWNER_CODE || '').length >= 12 && safeEqual(code, env.OWNER_CODE);
+
+  // Asks the provider itself, and remembers a yes for good.
+  async function confirm(order) {
+    if (order.paid) return 'paid';
+    const status = await PROVIDERS[order.provider].status(env, order);
+    if (status === 'paid') {
+      order.paid = true;
+      order.paidAt = now();
+    }
+    return status;
+  }
 
   async function redeem(code, device) {
     if (isOwner(code)) return { status: 'paid', tabs: Object.keys(content) };
@@ -50,7 +62,7 @@ export function createPremium({ env, store, catalog, content, now = Date.now }) 
     if (!order.paid) {
       let status = 'pending';
       try {
-        status = await PROVIDERS[order.provider].status(env, order);
+        status = await confirm(order);
       } catch (e) {
         // The provider being down must never cost a customer their purchase.
         console.error('Payment check failed', e.message);
@@ -59,8 +71,6 @@ export function createPremium({ env, store, catalog, content, now = Date.now }) 
       if (status !== 'paid') {
         return { status: status === 'pending' && now() - order.createdAt > PENDING_GIVE_UP_AFTER ? 'failed' : status };
       }
-      order.paid = true;
-      order.paidAt = now();
       changed = true;
     }
 
@@ -77,8 +87,7 @@ export function createPremium({ env, store, catalog, content, now = Date.now }) 
   return {
     config() {
       const res = json({
-        pricing: catalog.pricing,
-        price: new Intl.NumberFormat('en-GB', { style: 'currency', currency: catalog.currency }).format(catalog.priceMinor / 100),
+        prices: { tab: money(catalog.prices.tab), all: money(catalog.prices.all) },
         providers: Object.entries(PROVIDERS).filter(([, p]) => p.enabled(env)).map(([id, p]) => ({ id, label: p.label })),
       });
       res.headers.set('Cache-Control', 'public, max-age=60');
@@ -86,19 +95,20 @@ export function createPremium({ env, store, catalog, content, now = Date.now }) 
     },
 
     async checkout(req) {
-      const { provider, tab, consent } = await body(req);
+      const { provider, tab, product, consent } = await body(req);
       const p = Object.hasOwn(PROVIDERS, provider) ? PROVIDERS[provider] : null;
       if (!p || !p.enabled(env)) return json({ error: 'That payment method is not available.' }, 400);
       if (!Object.hasOwn(catalog.tabs, tab)) return json({ error: 'Unknown tab.' }, 400);
+      if (!Object.hasOwn(catalog.prices, product)) return json({ error: 'Choose what to buy first.' }, 400);
       if (consent !== true) return json({ error: 'Please tick the box first.' }, 400);
 
-      const all = catalog.pricing === 'all';
+      const all = product === 'all';
       const order = {
         code: randomBytes(16).toString('hex'),
         provider,
         tab,
         tabs: all ? '*' : [tab],
-        amount: catalog.priceMinor,
+        amount: catalog.prices[product],
         currency: catalog.currency,
         description: all ? "Twelve's Peptide Guide: all premium tabs" : catalog.tabs[tab].name,
         consentAt: now(),
@@ -115,6 +125,35 @@ export function createPremium({ env, store, catalog, content, now = Date.now }) 
         console.error('Checkout failed', e.message);
         return json({ error: 'Could not start the payment. Please try again in a minute.' }, 502);
       }
+    },
+
+    // Wallid calls this when a payment finishes. The message is only a nudge: whatever it claims,
+    // the order is marked paid only if Wallid's own status check says so.
+    async wallidWebhook(req) {
+      const raw = await req.text();
+      if (env.WALLID_WEBHOOK_SECRET && !signedByWallid(req.headers, raw, env.WALLID_WEBHOOK_SECRET, now())) {
+        return json({ error: 'Bad signature.' }, 400);
+      }
+      let events;
+      try {
+        const data = JSON.parse(raw);
+        events = Array.isArray(data) ? data : data.events; // Wallid's docs describe both shapes
+      } catch {
+        return json({ error: 'Not JSON.' }, 400);
+      }
+      if (!Array.isArray(events)) return json({ ok: true });
+      try {
+        for (const e of events.slice(0, 50)) {
+          if (!CODE.test(e?.order_id || '')) continue;
+          const order = await store.get(e.order_id, { type: 'json' });
+          if (!order || order.paid || order.provider !== 'wallid') continue;
+          if (await confirm(order) === 'paid') await store.setJSON(order.code, order);
+        }
+      } catch (e) {
+        console.error('Webhook check failed', e.message);
+        return json({ error: 'Try again later.' }, 503); // Wallid retries on 5xx
+      }
+      return json({ ok: true });
     },
 
     async unlock(req) {

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { randomBytes } from 'node:crypto';
+import { createHmac, randomBytes } from 'node:crypto';
 import { afterEach, beforeEach, test } from 'node:test';
 import { decryptTab, encryptTab } from '../netlify/lib/crypto.mjs';
 import { createPremium } from '../netlify/lib/premium.mjs';
@@ -15,7 +15,7 @@ beforeEach(() => {
   payments = new Map();
   providerDown = false;
   env = { PREMIUM_KEY: KEY, OWNER_CODE: 'owner-code-123456', WALLID_KEY_ID: 'id', WALLID_KEY_SECRET: 's', STRIPE_SECRET_KEY: 'sk' };
-  catalog = { currency: 'GBP', pricing: 'all', priceMinor: 499, tabs: { a: { name: 'A' }, b: { name: 'B' } } };
+  catalog = { currency: 'GBP', prices: { tab: 200, all: 499 }, tabs: { a: { name: 'A' }, b: { name: 'B' } } };
   content = { a: encryptTab('a', '<p>secret a</p>', KEY), b: encryptTab('b', '<p>secret b</p>', KEY) };
   store = { get: async k => structuredClone(orders.get(k)) ?? null, setJSON: async (k, v) => void orders.set(k, structuredClone(v)) };
 
@@ -56,7 +56,7 @@ function browser() {
     return { http: res.status, ...await res.json() };
   };
 }
-const buy = (go, provider = 'wallid', tab = 'a') => go('checkout', { provider, tab, consent: true });
+const buy = (go, provider = 'wallid', product = 'all', tab = 'a') => go('checkout', { provider, tab, product, consent: true });
 const lastOrder = () => [...orders.values()].at(-1);
 const pay = o => Object.assign(payments.get(o.paymentId), { status: o.provider === 'wallid' ? 'SUCCESS' : 'complete', payment_status: 'paid' });
 
@@ -137,25 +137,70 @@ test('one code works on 5 devices, not 6, and unused devices free up', async () 
   assert.equal((await sixth('unlock', { code: o.code })).status, 'paid');
 });
 
-test('per-tab pricing opens only what was bought, and purchases add up', async () => {
-  catalog.pricing = 'per_tab';
+test('a single tab costs £2 and opens only that tab, all costs £4.99, and purchases add up', async () => {
   const go = browser();
-  await buy(go, 'wallid', 'a');
+  await buy(go, 'wallid', 'tab', 'a');
+  assert.equal(payments.get(lastOrder().paymentId).amount, 200);
   pay(lastOrder());
   assert.deepEqual(Object.keys((await go('unlock', {})).tabs), ['a']);
-  await buy(go, 'stripe', 'b');
+  await buy(go, 'stripe', 'tab', 'b');
+  assert.equal(payments.get(lastOrder().paymentId).amount_total, 200);
   pay(lastOrder());
   assert.deepEqual(Object.keys((await go('unlock', {})).tabs).sort(), ['a', 'b']);
 });
 
 test('checkout refuses missing consent, unknown tabs and switched-off providers', async () => {
   const go = browser();
-  assert.equal((await go('checkout', { provider: 'wallid', tab: 'a' })).http, 400);
-  assert.equal((await go('checkout', { provider: 'wallid', tab: 'constructor', consent: true })).http, 400);
-  assert.equal((await go('checkout', { provider: 'constructor', tab: 'a', consent: true })).http, 400);
+  assert.equal((await go('checkout', { provider: 'wallid', tab: 'a', product: 'tab' })).http, 400);
+  assert.equal((await go('checkout', { provider: 'wallid', tab: 'a', product: 'constructor', consent: true })).http, 400);
+  assert.equal((await go('checkout', { provider: 'wallid', tab: 'constructor', product: 'tab', consent: true })).http, 400);
+  assert.equal((await go('checkout', { provider: 'constructor', tab: 'a', product: 'tab', consent: true })).http, 400);
   delete env.STRIPE_SECRET_KEY;
-  assert.equal((await go('checkout', { provider: 'stripe', tab: 'a', consent: true })).http, 400);
+  assert.equal((await go('checkout', { provider: 'stripe', tab: 'a', product: 'tab', consent: true })).http, 400);
   assert.equal(orders.size, 0);
+});
+
+test('paying £2 for one tab never opens another, and "all" covers tabs added later', async () => {
+  const go = browser();
+  await buy(go, 'wallid', 'tab', 'a');
+  const single = lastOrder();
+  pay(single);
+  await buy(browser(), 'wallid', 'all', 'a');
+  const all = lastOrder();
+  assert.equal(payments.get(all.paymentId).amount, 499);
+  pay(all);
+  content.c = encryptTab('c', 'new', KEY);
+  assert.deepEqual(Object.keys((await browser()('unlock', { code: single.code })).tabs), ['a']);
+  assert.deepEqual(Object.keys((await browser()('unlock', { code: all.code })).tabs), ['a', 'b', 'c']);
+});
+
+const hook = (events, headers = {}) => app().wallidWebhook(new Request(SITE + '/api/wallid-webhook', { method: 'POST', body: JSON.stringify(events), headers }));
+
+test('webhook marks a real payment paid, in either shape, and ignores false claims', async () => {
+  await buy(browser());
+  const o = lastOrder();
+  const event = { order_id: o.code, status: 'SUCCESS', amount: 499 };
+  assert.equal((await hook({ events: [event] })).status, 200);
+  assert.ok(!orders.get(o.code).paid, 'Wallid says it is unpaid, so the claim is ignored');
+  pay(o);
+  providerDown = true;
+  assert.equal((await hook([event])).status, 503);
+  providerDown = false;
+  assert.equal((await hook([event])).status, 200);
+  assert.ok(orders.get(o.code).paid);
+  assert.equal((await hook([null, { order_id: 'nope' }])).status, 200);
+});
+
+test('webhook checks the signature once a secret is set', async () => {
+  env.WALLID_WEBHOOK_SECRET = 'whsec';
+  const ts = String(now / 1000);
+  const sign = (t, raw) => 'sha256=' + createHmac('sha256', 'whsec').update(`${t}.${raw}`).digest('hex');
+  const h = (t, s) => ({ 'x-webhook-timestamp': t, 'x-webhook-signature': s });
+  assert.equal((await hook([])).status, 400);
+  assert.equal((await hook([], h(ts, 'sha256=bad'))).status, 400);
+  assert.equal((await hook([], h(ts, sign(ts, '[]')))).status, 200);
+  const old = String(now / 1000 - 301);
+  assert.equal((await hook([], h(old, sign(old, '[]')))).status, 400);
 });
 
 test('owner code opens everything, and an unset or short one opens nothing', async () => {
