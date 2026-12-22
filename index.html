@@ -3336,6 +3336,7 @@ function openPremiumTab(id) {
   const card = tab.closest('.card');
   if (!card.classList.contains('open')) toggleCard(card.querySelector('.card-header'));
   tab.click();
+  card.style.scrollMarginTop = (document.querySelector('.header, header').offsetHeight + 12) + 'px'; // clear the sticky header
   card.scrollIntoView();
 }
 
