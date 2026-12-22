@@ -351,6 +351,55 @@ body::after {
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
 
+/* ── PREMIUM TABS ── */
+.tab[data-lock]::before { content: '🔒 '; }
+.tab[data-lock].unlocked::before { content: '✨ '; }
+.pay-box {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--blue);
+  border-radius: 10px;
+  box-shadow: 0 0 24px var(--blue-glow);
+}
+.pay-price { font-size: 24px; font-weight: 700; color: var(--white); }
+.pay-sub { font-size: 12px; color: var(--text); line-height: 1.6; margin: 2px 0 12px; }
+.pay-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; color: var(--text); line-height: 1.5; margin-bottom: 12px; cursor: pointer; }
+.pay-consent input { flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--blue); }
+.pay-btn {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-bottom: 8px;
+  border: 1px solid var(--blue);
+  border-radius: 8px;
+  background: var(--blue);
+  color: #04080f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pay-btn.alt { background: transparent; color: var(--blue-light); }
+.pay-btn:disabled { opacity: .55; cursor: default; }
+.pay-msg { font-size: 12px; line-height: 1.5; color: var(--amber); }
+.pay-msg:not(:empty) { margin: 4px 0 10px; }
+.pay-restore { display: flex; gap: 8px; margin-top: 8px; }
+.pay-restore input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.pay-restore .pay-btn { width: auto; margin: 0; padding: 0 16px; }
+.pay-label { font-size: 12px; color: var(--text); margin-top: 8px; }
+.pay-code { font-family: monospace; font-size: 12px; color: var(--blue-light); word-break: break-all; user-select: all; }
+
 /* ── SECTIONS ── */
 .section-label {
   font-size: 9px;
@@ -1774,7 +1823,7 @@ body::after {
   <div class="card-body">
     <div class="tabs">
       <div class="tab active" onclick="switchTab(this, 'ret-overview')">Overview</div>
-      <div class="tab" onclick="switchTab(this, 'ret-glutes')">Keep Your Glutes</div>
+      <div class="tab" data-lock="ret-glutes" onclick="switchTab(this, 'ret-glutes')">Keep Your Glutes</div>
       <div class="tab" onclick="switchTab(this, 'ret-dose')">Dosing</div>
       <div class="tab" onclick="switchTab(this, 'ret-timeline')">Timeline</div>
       <div class="tab" onclick="switchTab(this, 'ret-benefits')">Benefits</div>
@@ -1795,58 +1844,17 @@ body::after {
         <li><a href="https://pubmed.ncbi.nlm.nih.gov/42814954/" target="_blank" rel="noopener">Retatrutide for treatment of obesity (TRIUMPH-1)</a> · N Engl J Med 2026 <span class="source-type">Human phase 3</span></li>
       </ul>
     </div>
-    <div id="ret-glutes" class="tab-panel">
+    <div id="ret-glutes" class="tab-panel" data-premium="ret-glutes">
       <div class="section-label">How To Keep Your Bum On Reta</div>
-      <p class="desc">Your bum is muscle with fat on top. Reta takes the fat, and you can't choose where it comes from, so expect to lose some size there. The muscle underneath is what gives you shape and lift, and that part you can protect. Four things do most of the work: lift heavy, eat your protein, lose weight at a steady pace, and sleep.</p>
-      <div class="info-grid">
-        <div class="info-box"><div class="info-box-label">Glute Training</div><div class="info-box-value">2–3 sessions a week</div></div>
-        <div class="info-box"><div class="info-box-label">Protein</div><div class="info-box-value green">2g per kg a day</div></div>
-        <div class="info-box"><div class="info-box-label">Weight Loss Pace</div><div class="info-box-value blue">About 0.5–1% of bodyweight a week</div></div>
-        <div class="info-box"><div class="info-box-label">Sleep</div><div class="info-box-value">7–9 hours</div></div>
-      </div>
-      <div class="section-label">Weekly Glute Plan</div>
-      <table class="dose-table">
-        <tr><th>Day A</th><th>Sets</th><th>Reps</th></tr>
-        <tr><td>Hip thrust</td><td>3</td><td>8–12</td></tr>
-        <tr><td>Romanian deadlift</td><td>3</td><td>8–10</td></tr>
-        <tr><td>Bulgarian split squat</td><td>3</td><td>8–12 each leg</td></tr>
-        <tr><td>Hip abduction</td><td>2</td><td>15–20</td></tr>
-        <tr><th>Day B</th><th>Sets</th><th>Reps</th></tr>
-        <tr><td>Deep squat or leg press</td><td>3</td><td>6–10</td></tr>
-        <tr><td>Hip thrust or glute bridge</td><td>3</td><td>10–15</td></tr>
-        <tr><td>Step-up</td><td>3</td><td>10–12 each leg</td></tr>
-        <tr><td>Cable kickback</td><td>2</td><td>12–15 each leg</td></tr>
-      </table>
-      <div class="note-box">Leave 2–3 days between sessions. Pick a weight where you could only do 1–3 more reps at the end of each set. When it gets easy, add weight or reps. New to lifting? Start with 2 sets of each and get someone to check your form.</div>
-      <div class="section-label" style="margin-top:16px">Top Tips</div>
+      <p class="desc">Reta takes the fat, and you can't choose where it comes from. The muscle underneath is what gives you shape and lift, and that part you can protect. This is the full plan.</p>
+      <div class="section-label">What's Inside</div>
       <ul class="tip-list">
-        <li><span>Start lifting before or with your first dose. Keeping muscle is easier than rebuilding it. <span class="ev">Coaching practice</span></span></li>
-        <li><span>Hip thrusts and squats grew glutes by a similar amount over 9 weeks, so build around the ones you can do well and load up. <span class="ev">Human RCT</span></span></li>
-        <li><span>Eat protein first at every meal. At 65kg, 2g per kg is 130g a day: roughly 4 meals of 30–35g. <span class="ev">Nutrition research</span></span></li>
-        <li><span>Can't face food? Use whey or clear protein shakes, Greek yoghurt, eggs, or soft fish. Liquids go down easier when you feel sick. <span class="ev">Practical tip</span></span></li>
-        <li><span>Don't rush the dose up. If you're losing more than about 1% of your bodyweight a week after the first few weeks, hold your dose instead of increasing it. Athletes who lifted and lost 0.7% a week gained muscle, while a faster group didn't. <span class="ev">Human RCT</span></span></li>
-        <li><span>Take 3–5g of creatine a day. With lifting, it added about 1kg more lean mass than lifting alone, though trials often used higher doses. The scale may go up slightly from water in the muscle. Skip it if you have kidney disease. <span class="ev">Meta-analysis</span></span></li>
-        <li><span>Protect your sleep. In a small diet study, short sleep raised lean mass loss by 60%. <span class="ev">Human trial</span></span></li>
-        <li><span>Walk for your cardio, and don't let long cardio sessions replace your lifting. <span class="ev">Coaching practice</span></span></li>
-        <li><span>Feeling sick or flat? Do fewer sets but keep the weight up. Train on the days of the week when you eat best. <span class="ev">Anecdotal</span></span></li>
-        <li><span>Set a goal weight and stop there. The leaner you get, the more your bum shrinks. <span class="ev">Coaching practice</span></span></li>
-      </ul>
-      <div class="warn-box" style="margin-top:14px"><strong>You're Under-Eating If</strong>Your strength keeps dropping, you feel dizzy or drained, your hair is shedding or your periods become irregular or stop. Don't increase your dose. Get food and protein back up and speak to a clinician. If you miss a period, take a pregnancy test too.</div>
-      <div class="section-label" style="margin-top:16px">Already Lost It?</div>
-      <p class="desc">You can build it back. Once you're near your goal weight, bring calories up to maintenance, keep protein at 2g per kg and push your hip thrusts and squats up over 3–6 months. Muscle grows far better when you're not in a big calorie deficit.</p>
-      <div class="note-box">Track: hip measurement and a side-on photo every 4 weeks, plus your hip thrust weight. If your hips shrink but your lifts hold or climb, you're mostly losing fat. If your lifts keep falling, you're likely losing muscle.</div>
-      <div class="note-box">No peptide targets the glutes, and no trial has tested glute retention on Reta. This plan uses research on muscle, protein and dieting. In Reta's own body scan study, the share of weight lost as lean mass was similar to other weight-loss treatments.</div>
-      <div class="section-label" style="margin-top:16px">Sources (PubMed)</div>
-      <ul class="source-list">
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/40609566/" target="_blank" rel="noopener">Retatrutide and body composition (DXA substudy)</a> · Lancet Diabetes Endocrinol 2025 <span class="source-type">Human RCT</span></li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/38687506/" target="_blank" rel="noopener">Resistance exercise during incretin weight loss</a> · Diabetes Care 2024 <span class="source-type">Review</span></li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/40276368/" target="_blank" rel="noopener">Resistance training and gluteus maximus growth</a> · Front Physiol 2025 <span class="source-type">Meta-analysis</span></li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/37877099/" target="_blank" rel="noopener">Hip thrust vs back squat for glute growth</a> · Front Physiol 2023 <span class="source-type">Human RCT</span></li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/26817506/" target="_blank" rel="noopener">Higher vs lower protein in a calorie deficit</a> · Am J Clin Nutr 2016 <span class="source-type">Human RCT</span></li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/21558571/" target="_blank" rel="noopener">Slow vs fast weight loss in athletes</a> · Int J Sport Nutr Exerc Metab 2011 <span class="source-type">Human RCT</span></li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/34623696/" target="_blank" rel="noopener">Calorie deficits and lean mass gains from lifting</a> · Scand J Med Sci Sports 2022 <span class="source-type">Meta-analysis</span></li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/39074168/" target="_blank" rel="noopener">Creatine plus resistance training</a> · J Strength Cond Res 2024 <span class="source-type">Meta-analysis</span></li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/20921542/" target="_blank" rel="noopener">Short sleep and lean mass loss while dieting</a> · Ann Intern Med 2010 <span class="source-type">Human trial</span></li>
+        <li><span>A 2-day weekly glute plan with every exercise, set and rep</span></li>
+        <li><span>Protein, weight loss pace and sleep targets that protect muscle</span></li>
+        <li><span>10 top tips, including what to eat when you feel sick and when to hold your dose</span></li>
+        <li><span>The warning signs that you're under-eating</span></li>
+        <li><span>How to build it back if you've already lost it</span></li>
+        <li><span>9 PubMed sources behind the plan</span></li>
       </ul>
     </div>
     <div id="ret-dose" class="tab-panel">
@@ -3202,6 +3210,133 @@ function switchTab(tabEl, panelId) {
   tabEl.classList.add('active');
   const panel = document.getElementById(panelId);
   if (panel) panel.classList.add('active');
+  if (panel && panel.dataset.premium) showPayBox(panel);
+}
+
+// ── PREMIUM TABS ──
+// The paid text is not in this page. The server sends it once it has confirmed the payment.
+let premiumConfig = null;
+let premiumMsg = '';
+
+async function api(path, data) {
+  const res = await fetch('/api/' + path, data && {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  const out = await res.json();
+  if (!res.ok) throw new Error(out.error || 'Something went wrong. Please try again.');
+  return out;
+}
+
+function isUnlocked(id) {
+  const tab = document.querySelector('.tab[data-lock="' + id + '"]');
+  return tab && tab.classList.contains('unlocked');
+}
+
+async function showPayBox(panel) {
+  if (isUnlocked(panel.dataset.premium)) return;
+  let box = panel.querySelector('.pay-box');
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'pay-box';
+    panel.appendChild(box);
+  }
+  if (box.dataset.ready) return;
+  box.innerHTML = '<p class="pay-sub">Loading…</p>';
+  try {
+    premiumConfig = premiumConfig || await api('premium-config');
+  } catch (e) {
+    box.innerHTML = '<p class="pay-msg">Could not load the payment options. Tap the tab again to retry.</p>';
+    return;
+  }
+  // Access may have opened while the options were loading
+  if (isUnlocked(panel.dataset.premium)) return;
+  const c = premiumConfig;
+  box.dataset.ready = '1';
+  box.innerHTML =
+    (c.providers.length ?
+      '<div class="pay-price">' + c.price + '</div>' +
+      '<p class="pay-sub">One-off payment. ' + (c.pricing === 'all' ? 'Opens every premium tab, including new ones as they are added.' : 'Opens this tab for good.') + '</p>' +
+      '<label class="pay-consent"><input type="checkbox"><span>Give me access straight away. I understand that once it opens, I lose my 14-day right to cancel.</span></label>' +
+      c.providers.map((p, i) => '<button class="pay-btn' + (i ? ' alt' : '') + '" data-provider="' + p.id + '">' + p.label + '</button>').join('')
+      : '<div class="pay-price">Premium</div><p class="pay-sub">Payments open soon.</p>') +
+    '<div class="pay-msg" role="status"></div>' +
+    '<div class="pay-label">Already paid? Enter your unlock code.</div>' +
+    '<div class="pay-restore"><input type="text" aria-label="Unlock code" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="pay-btn alt">Unlock</button></div>';
+  setPayMsg(premiumMsg);
+  box.querySelectorAll('[data-provider]').forEach(b => b.addEventListener('click', () => startPayment(box, panel.dataset.premium, b)));
+  box.querySelector('.pay-restore button').addEventListener('click', () => {
+    const code = box.querySelector('.pay-restore input').value.trim();
+    if (code) unlockPremium(code);
+  });
+}
+
+function setPayMsg(text) {
+  premiumMsg = text;
+  document.querySelectorAll('.pay-box .pay-msg').forEach(m => { m.textContent = text; });
+}
+
+async function startPayment(box, tab, btn) {
+  if (!box.querySelector('.pay-consent input').checked) return setPayMsg('Tick the box above first.');
+  const buttons = box.querySelectorAll('[data-provider]');
+  buttons.forEach(b => { b.disabled = true; });
+  setPayMsg('Opening secure payment…');
+  try {
+    location.href = (await api('checkout', { provider: btn.dataset.provider, tab, consent: true })).url;
+  } catch (e) {
+    setPayMsg(e.message);
+    buttons.forEach(b => { b.disabled = false; });
+  }
+}
+// Coming back with the browser's back button restores the page as it was left
+window.addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  document.querySelectorAll('.pay-box [data-provider]').forEach(b => { b.disabled = false; });
+  setPayMsg('');
+});
+
+const UNLOCK_MSG = {
+  pending: 'Your payment has not come through yet. If you have paid, refresh this page in a minute.',
+  failed: 'That payment did not go through, so you have not been given access. You can try again.',
+  device_limit: 'This code is already in use on 5 devices.',
+  unknown: 'That code was not recognised. Check you copied all of it.',
+};
+
+async function unlockPremium(code, retries = 0) {
+  if (code) setPayMsg('Checking your payment…');
+  let out;
+  try {
+    out = await api('unlock', { code });
+  } catch (e) {
+    if (retries > 0) return setTimeout(() => unlockPremium(code, retries - 1), 3000);
+    if (code) setPayMsg('Could not check your access. Refresh the page to try again.');
+    return;
+  }
+  Object.keys(out.tabs).forEach(id => {
+    const panel = document.getElementById(id);
+    if (!panel || isUnlocked(id)) return;
+    panel.innerHTML = out.tabs[id];
+    if (out.codes.length) {
+      const note = document.createElement('div');
+      note.className = 'note-box';
+      note.innerHTML = 'Save your unlock code to open this on another device:<br>' + out.codes.map(() => '<span class="pay-code"></span>').join('<br>');
+      note.querySelectorAll('.pay-code').forEach((s, i) => { s.textContent = out.codes[i]; });
+      panel.appendChild(note);
+    }
+    document.querySelector('.tab[data-lock="' + id + '"]').classList.add('unlocked');
+  });
+  if (out.status === 'pending' && code && retries > 0) return setTimeout(() => unlockPremium(code, retries - 1), 3000);
+  if (code) setPayMsg(UNLOCK_MSG[out.status] || '');
+}
+
+function openPremiumTab(id) {
+  const tab = [...document.querySelectorAll('.tab[data-lock]')].find(t => t.dataset.lock === id);
+  if (!tab) return;
+  const card = tab.closest('.card');
+  if (!card.classList.contains('open')) toggleCard(card.querySelector('.card-header'));
+  tab.click();
+  card.scrollIntoView();
 }
 
 // ── SEARCH + CATEGORY FILTER (combined) ──
@@ -3466,7 +3601,7 @@ const FAQ = [
   ['Where and how do I inject?', 'Subcutaneously, into the fat just under the skin. The belly (about 5cm from the navel), love handles or outer thigh all work. Pinch the skin, insert the needle at 45–90°, inject slowly, and rotate sites each time. See Storage & Handling for the full routine.'],
   ['Can I start several peptides at once?', 'Don\'t. Add one at a time with at least 2 weeks in between. If something feels off, you\'ll know exactly which peptide caused it, and you\'ll learn what each one actually does for you. The Stack Builder lays out the order.'],
   ['How soon will I notice something?', 'It depends on the peptide. Some, like PT-141, act within hours. Repair peptides often show results in 1–2 weeks. Hair and collagen take longer. Each card\'s Timeline tab shows what to expect week by week.'],
-  ['How do I keep my bum on Reta?', 'Train glutes 2–3 times a week, eat 2g of protein per kg of bodyweight a day, lose weight steadily and sleep 7–9 hours. You will lose some fat there, but you can protect the muscle that gives it shape. The full plan is in the Keep Your Glutes tab on the Retatrutide card.'],
+  ['How do I keep my bum on Reta?', 'Train glutes 2–3 times a week, eat 2g of protein per kg of bodyweight a day, lose weight steadily and sleep 7–9 hours. You will lose some fat there, but you can protect the muscle that gives it shape. The full plan is in the premium Keep Your Glutes tab on the Retatrutide card.'],
   ['Do I need to cycle peptides?', 'Most are run in cycles, such as 12 weeks on and 4 off, to keep the body responsive. The Cycle Length box on each card gives the usual pattern.'],
   ['What if I miss a dose?', 'Just take the next one at the usual time. Don\'t double up to catch up.'],
   ['Can I mix two peptides in the same syringe?', 'It\'s best not to unless they\'re sold as a blend (like the Wolverine or CJC/Ipamorelin pens). Separate injections keep dosing accurate and avoid any interaction in the syringe.'],
@@ -3485,6 +3620,19 @@ function updateCount() {
 }
 
 updateCount();
+
+// Returning from payment, or a returning customer
+(function initPremium() {
+  const q = new URLSearchParams(location.search);
+  const code = q.get('unlock');
+  if (code || q.has('pay')) {
+    history.replaceState(null, '', location.pathname); // keeps the code out of shared links
+    openPremiumTab(q.get('tab'));
+  }
+  if (q.get('pay') === 'cancelled') setPayMsg('Payment cancelled. You have not been charged.');
+  if (code) unlockPremium(code, 10);
+  else if (document.cookie.includes('tw_has=1')) unlockPremium();
+})();
 </script>
 </body>
 </html>
