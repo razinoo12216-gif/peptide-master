@@ -578,6 +578,9 @@ body::after {
   white-space: nowrap;
 }
 
+[data-premium] .dose-table td:first-child { white-space: normal; }
+#stack-plans { margin-bottom: 18px; }
+
 /* ── WARNING BOX ── */
 .warn-box {
   background: #ff525210;
@@ -662,6 +665,7 @@ body::after {
 .goal-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 10px; text-align: left; cursor: pointer; color: var(--text); font-family: 'Inter', sans-serif; transition: all 0.2s; }
 .goal-btn .gi { font-size: 20px; display: block; margin-bottom: 4px; }
 .goal-btn b { font-size: 12px; display: block; color: var(--white); }
+.goal-btn.locked b::after { content: ' 🔒'; }
 .goal-btn small { font-size: 10px; color: var(--muted); }
 .goal-btn.active, .goal-btn:hover { border-color: var(--blue); background: #2196f31f; }
 .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; margin: 12px 0 4px; }
@@ -889,7 +893,7 @@ body::after {
 <!-- ═══════════════════════════════════════════════════════
      2. GHK-CU
 ═══════════════════════════════════════════════════════ -->
-<div class="card" data-cats="aesthetic repair" data-name="GHK-CU copper peptide collagen skin hair anti-aging wrinkles">
+<div class="card" data-cats="aesthetic repair" data-name="GHK-CU copper peptide collagen skin hair anti-aging wrinkles glow skincare routine">
   <div class="card-header" onclick="toggleCard(this)">
     <div class="card-icon" style="background:#0d1a10;">✨</div>
     <div class="card-title-wrap">
@@ -906,6 +910,7 @@ body::after {
   <div class="card-body">
     <div class="tabs">
       <div class="tab active" onclick="switchTab(this, 'ghk-overview')">Overview</div>
+      <div class="tab" data-lock="ghk-glow" onclick="switchTab(this, 'ghk-glow')">The Glow Routine</div>
       <div class="tab" onclick="switchTab(this, 'ghk-dose')">Dosing</div>
       <div class="tab" onclick="switchTab(this, 'ghk-timeline')">Timeline</div>
       <div class="tab" onclick="switchTab(this, 'ghk-benefits')">Benefits</div>
@@ -924,6 +929,19 @@ body::after {
       <ul class="source-list">
         <li><a href="https://pubmed.ncbi.nlm.nih.gov/29986520/" target="_blank" rel="noopener">Regenerative and protective actions of GHK-Cu</a> · Int J Mol Sci 2018 <span class="source-type">Review</span></li>
         <li><a href="https://pubmed.ncbi.nlm.nih.gov/26236730/" target="_blank" rel="noopener">GHK peptide as a modulator of skin regeneration</a> · Biomed Res Int 2015 <span class="source-type">Review</span></li>
+      </ul>
+    </div>
+    <div id="ghk-glow" class="tab-panel" data-premium="ghk-glow">
+      <div class="section-label">The Routine That Makes GHK-Cu Show</div>
+      <p class="desc">GHK-Cu supports collagen from the inside. Your daily routine decides whether you keep it or lose it to sun, dryness and irritation. This is the full morning and night routine, added one step at a time so your skin glows instead of peeling.</p>
+      <div class="section-label">What's Inside</div>
+      <ul class="tip-list">
+        <li><span>A 3-minute morning routine and a 7-night evening plan, with exact amounts</span></li>
+        <li><span>A 12-week build that tells you what to add and when</span></li>
+        <li><span>Changes for oily, dry, sensitive, darker and over-45 skin</span></li>
+        <li><span>A countdown for weddings, holidays and big events</span></li>
+        <li><span>The five mistakes that kill the glow</span></li>
+        <li><span>9 PubMed sources behind the routine</span></li>
       </ul>
     </div>
     <div id="ghk-dose" class="tab-panel">
@@ -1116,7 +1134,7 @@ body::after {
 <!-- ═══════════════════════════════════════════════════════
      3. BPC-157
 ═══════════════════════════════════════════════════════ -->
-<div class="card" data-cats="repair" data-name="BPC-157 body protection compound gut tendon healing repair mood">
+<div class="card" data-cats="repair" data-name="BPC-157 body protection compound gut tendon healing repair mood achilles tennis elbow knee shoulder rehab">
   <div class="card-header" onclick="toggleCard(this)">
     <div class="card-icon" style="background:#1a0d0d;">🛡️</div>
     <div class="card-title-wrap">
@@ -1133,6 +1151,7 @@ body::after {
   <div class="card-body">
     <div class="tabs">
       <div class="tab active" onclick="switchTab(this, 'bpc-overview')">Overview</div>
+      <div class="tab" data-lock="bpc-tendon" onclick="switchTab(this, 'bpc-tendon')">Fix Your Tendon</div>
       <div class="tab" onclick="switchTab(this, 'bpc-dose')">Dosing</div>
       <div class="tab" onclick="switchTab(this, 'bpc-timeline')">Timeline</div>
       <div class="tab" onclick="switchTab(this, 'bpc-benefits')">Benefits</div>
@@ -1152,6 +1171,21 @@ body::after {
         <li><a href="https://pubmed.ncbi.nlm.nih.gov/40756949/" target="_blank" rel="noopener">BPC-157 in orthopaedic sports medicine</a> · HSS J 2025 <span class="source-type">Systematic review</span></li>
         <li><a href="https://pubmed.ncbi.nlm.nih.gov/40131143/" target="_blank" rel="noopener">Safety of intravenous BPC-157 in humans: a pilot</a> · Altern Ther Health Med 2025 <span class="source-type">Human pilot</span></li>
         <li><a href="https://pubmed.ncbi.nlm.nih.gov/14554208/" target="_blank" rel="noopener">BPC-157 accelerates Achilles tendon healing</a> · J Orthop Res 2003 <span class="source-type">Animal</span></li>
+      </ul>
+    </div>
+    <div id="bpc-tendon" class="tab-panel" data-premium="bpc-tendon">
+      <div class="section-label">Fix The Tendon, Not Just The Pain</div>
+      <p class="desc">BPC-157 may calm a sore tendon, and that's where people get caught. The pain drops, they go straight back to full training, and it flares again. This is the 12-week plan that rebuilds the tendon while the peptide does its part.</p>
+      <div class="warn-box"><strong>Get It Checked First If</strong>You felt a sudden pop or snap, you can't push up onto your toes or lift your arm, or the joint is hot, red and badly swollen.</div>
+      <div class="section-label">What's Inside</div>
+      <ul class="tip-list">
+        <li><span>A 12-week loading plan with sets, reps and how heavy to go</span></li>
+        <li><span>Exact exercises for Achilles, knee, tennis elbow, shoulder and bottom of the foot</span></li>
+        <li><span>The traffic light rule for when to push and when to back off</span></li>
+        <li><span>What to do when it's too sore to start</span></li>
+        <li><span>How the plan lines up with your BPC-157 weeks</span></li>
+        <li><span>Tests to pass before you go back to sport</span></li>
+        <li><span>12 PubMed sources behind the plan</span></li>
       </ul>
     </div>
     <div id="bpc-dose" class="tab-panel">
@@ -1694,7 +1728,7 @@ body::after {
 <!-- ═══════════════════════════════════════════════════════
      6. TESAMORELIN
 ═══════════════════════════════════════════════════════ -->
-<div class="card" data-cats="growth metabolic cognitive" data-name="Tesamorelin growth hormone visceral fat cognitive memory IGF-1">
+<div class="card" data-cats="growth metabolic cognitive" data-name="Tesamorelin growth hormone visceral fat cognitive memory IGF-1 belly waist stomach">
   <div class="card-header" onclick="toggleCard(this)">
     <div class="card-icon" style="background:#1a1a0d;">🧠</div>
     <div class="card-title-wrap">
@@ -1711,6 +1745,7 @@ body::after {
   <div class="card-body">
     <div class="tabs">
       <div class="tab active" onclick="switchTab(this, 'tes-overview')">Overview</div>
+      <div class="tab" data-lock="tes-belly" onclick="switchTab(this, 'tes-belly')">Flatten Your Belly</div>
       <div class="tab" onclick="switchTab(this, 'tes-dose')">Dosing</div>
       <div class="tab" onclick="switchTab(this, 'tes-timeline')">Timeline</div>
       <div class="tab" onclick="switchTab(this, 'tes-benefits')">Benefits</div>
@@ -1729,6 +1764,20 @@ body::after {
       <ul class="source-list">
         <li><a href="https://pubmed.ncbi.nlm.nih.gov/18057338/" target="_blank" rel="noopener">Metabolic effects of a GHRF analogue (tesamorelin) in HIV</a> · N Engl J Med 2007 <span class="source-type">Human RCT</span></li>
         <li><a href="https://pubmed.ncbi.nlm.nih.gov/39813152/" target="_blank" rel="noopener">Tesamorelin and neurocognitive impairment in HIV</a> · J Infect Dis 2025 <span class="source-type">Human phase 2</span></li>
+      </ul>
+    </div>
+    <div id="tes-belly" class="tab-panel" data-premium="tes-belly">
+      <div class="section-label">How To Flatten Your Belly On Tesamorelin</div>
+      <p class="desc">Tesamorelin targets the deep fat that pushes your stomach forward. This plan hits the same fat from three more sides, so your waist drops further and stays down after you stop.</p>
+      <div class="section-label">What's Inside</div>
+      <ul class="tip-list">
+        <li><span>A quick check for which type of belly you have, and what works for each</span></li>
+        <li><span>A full training week with days, sessions and times</span></li>
+        <li><span>The cardio dose that works best for deep belly fat</span></li>
+        <li><span>How to eat for your waist, with exact targets</span></li>
+        <li><span>A 26-week timeline of what to do and what to expect</span></li>
+        <li><span>What to do when your waist gets stuck</span></li>
+        <li><span>8 PubMed sources behind the plan</span></li>
       </ul>
     </div>
     <div id="tes-dose" class="tab-panel">
@@ -1813,7 +1862,7 @@ body::after {
 <!-- ═══════════════════════════════════════════════════════
      7. RETATRUTIDE (R3TA)
 ═══════════════════════════════════════════════════════ -->
-<div class="card" data-cats="metabolic" data-name="Retatrutide R3TA GLP-1 GIP glucagon fat loss weight metabolic glutes bum booty women">
+<div class="card" data-cats="metabolic" data-name="Retatrutide R3TA GLP-1 GIP glucagon fat loss weight metabolic glutes bum booty women men size muscle chest shoulders arms">
   <div class="card-header" onclick="toggleCard(this)">
     <div class="card-icon" style="background:#1a0d1a;">🔥</div>
     <div class="card-title-wrap">
@@ -1831,6 +1880,7 @@ body::after {
     <div class="tabs">
       <div class="tab active" onclick="switchTab(this, 'ret-overview')">Overview</div>
       <div class="tab" data-lock="ret-glutes" onclick="switchTab(this, 'ret-glutes')">Keep Your Glutes</div>
+      <div class="tab" data-lock="ret-size" onclick="switchTab(this, 'ret-size')">Keep Your Size (Men)</div>
       <div class="tab" onclick="switchTab(this, 'ret-dose')">Dosing</div>
       <div class="tab" onclick="switchTab(this, 'ret-timeline')">Timeline</div>
       <div class="tab" onclick="switchTab(this, 'ret-benefits')">Benefits</div>
@@ -1862,6 +1912,20 @@ body::after {
         <li><span>The warning signs that you're under-eating</span></li>
         <li><span>How to build it back if you've already lost it</span></li>
         <li><span>9 PubMed sources behind the plan</span></li>
+      </ul>
+    </div>
+    <div id="ret-size" class="tab-panel" data-premium="ret-size">
+      <div class="section-label">How Men Keep Their Size On Reta</div>
+      <p class="desc">Reta takes the fat. Whether it also takes your chest, shoulders and arms depends on what you do each week. This is the full plan for getting lean without ending up small.</p>
+      <div class="section-label">What's Inside</div>
+      <ul class="tip-list">
+        <li><span>A 3-day weekly plan built around chest, back and shoulders, with every exercise, set and rep</span></li>
+        <li><span>Your daily protein number by bodyweight</span></li>
+        <li><span>A simple table that tells you if you're losing fat or muscle, and when to hold your dose</span></li>
+        <li><span>The minimum workout that holds your muscle on weeks you feel rough</span></li>
+        <li><span>The warning signs that you've pushed too hard, including low sex drive</span></li>
+        <li><span>How to get your size back if it's already gone</span></li>
+        <li><span>10 PubMed sources behind the plan</span></li>
       </ul>
     </div>
     <div id="ret-dose" class="tab-panel">
@@ -3114,7 +3178,7 @@ body::after {
 <div class="view" id="view-stack">
   <div class="panel">
     <h2>🧱 Stack Builder</h2>
-    <p class="sub">The golden rule: <b style="color:#fff">never start several peptides on the same day.</b> Add one at a time, give each one time to settle, and only add the next when you know how your body responds. If anything feels off, you'll know exactly which peptide caused it. Pick a goal for a ready-made plan in the right order, or build your own and the builder will put it in order for you.</p>
+    <p class="sub">The golden rule: <b style="color:#fff">never start several peptides on the same day.</b> Add one at a time, give each one time to settle, and only add the next when you know how your body responds. If anything feels off, you'll know exactly which peptide caused it. Pick a goal for a ready-made plan in the right order (Injury & Recovery is free in full), or build your own and the builder will put it in order for you.</p>
     <div class="seg"><button class="active" onclick="stackMode('goal',this)">Pick a goal</button><button onclick="stackMode('custom',this)">Build my own</button></div>
     <div id="stackGoalWrap">
       <div class="goal-grid" id="goalGrid" style="margin-top:10px"></div>
@@ -3125,6 +3189,15 @@ body::after {
       <div class="pick-grid" id="pickGrid"></div>
     </div>
     <div class="plan" id="stackPlan"></div>
+    <div id="stack-plans" data-premium="stack-plans" data-premium-name="All 7 stack plans" style="display:none">
+      <div class="section-label">What's Inside</div>
+      <ul class="tip-list">
+        <li><span>The full order for every goal: muscle, fat loss, skin and hair, focus, longevity and gut</span></li>
+        <li><span>The week to add each peptide, and why it goes there</span></li>
+        <li><span>The checkpoint to hit before you add the next one</span></li>
+        <li><span>A beginner version and a full version of each plan</span></li>
+      </ul>
+    </div>
     <div class="info-section">
       <h3>Stacking Rules That Never Change</h3>
       <ul class="tip-list">
@@ -3355,6 +3428,7 @@ function openPremiumTab(id) {
     const view = panel && panel.closest('.view');
     if (!view) return;
     showView(view.id.replace('view-', ''), document.querySelector('.view-btn[data-view="' + view.id.replace('view-', '') + '"]'));
+    if (id === 'stack-plans' && GOALS[curGoal] && !GOALS[curGoal].more) document.querySelector('.goal-btn.locked')?.click();
     showPayBox(panel);
     panel.scrollIntoView({ block: 'center' });
     return;
@@ -3475,6 +3549,7 @@ function calcRun() {
 
 // ── STACK BUILDER: GOAL PLANS ──
 // step: [peptide, week, role, whyNow, checkpoint, optional?]
+// Goals with `more` are premium: only step 1 is in this page, the rest arrives with the stack-plans section.
 const GOALS = {
   recovery: { icon: '🩹', name: 'Injury & Recovery', tag: 'Tendons, joints, muscle',
     intro: 'Built to heal a specific injury first, then speed up recovery across the whole body.', cycle: '12 weeks on / 4 weeks off',
@@ -3488,48 +3563,32 @@ const GOALS = {
     intro: 'Prepares the joints, then adds a clean growth hormone pulse, then boosts endurance and fat burning.', cycle: '12–16 weeks, then a break',
     steps: [
       ['BPC-157', 0, 'Joint armour', 'Goes first so tendons and joints are ready for heavier training. It also increased GH receptor expression in lab studies, setting up the next step.', 'Training feels smoother and recovery faster within 2 weeks.'],
-      ['CJC-1295 (No DAC) + Ipamorelin', 2, 'Growth hormone pulse', 'The main muscle and recovery driver. Added alone so you can judge its effect on sleep, appetite and water retention clearly. It needs the 2-hour fasting window, so build that habit first.', 'By week 5: deeper sleep, vivid dreams, fuller muscles. Watch for numb hands or acne; drop the dose if they appear.'],
-      ['MOTS-C', 5, 'Endurance · fat oxidation', 'Added once the GH pulse is settled. Fasted morning doses push fat burning and endurance while CJC/Ipamorelin drives repair overnight.', 'By week 8: longer sessions, stronger last sets, leaner waist.'],
-      ['GHK-Cu', 8, 'Skin & connective tissue', 'Optional finish: rapid body changes stress skin and connective tissue, and GHK-Cu supports collagen through it.', 'Better skin quality and joint comfort over the following weeks.', true],
-    ], avoid: 'Don\'t add Tesamorelin on top of CJC-1295: both are GHRHs. Pick one. Avoid Retatrutide on a muscle-building phase, because appetite suppression works against a calorie surplus.' },
+    ], more: 3, avoid: 'Don\'t add Tesamorelin on top of CJC-1295: both are GHRHs. Pick one. Avoid Retatrutide on a muscle-building phase, because appetite suppression works against a calorie surplus.' },
   fatloss: { icon: '🔥', name: 'Fat Loss', tag: 'Maximum fat loss, keep muscle',
     intro: 'Leads with the strongest fat-loss compound, then adds support to keep energy up and muscle on.', cycle: 'Retatrutide continuous with titration; others 12 weeks on / 4 off',
     steps: [
       ['Retatrutide', 0, 'Primary fat-loss driver', 'The biggest lever, so it goes first. Each dose step-up can bring nausea, so it needs a full 4 weeks alone to settle before anything else joins.', 'By week 4: appetite clearly lower, food noise gone, scale moving. Tolerating the current dose comfortably.'],
-      ['MOTS-C', 4, 'Energy in a deficit', 'A calorie deficit can drain training energy. MOTS-C supports endurance and fat oxidation, and keeps sessions productive.', 'By week 7: steadier energy on low-calorie days and better training output.'],
-      ['Tesamorelin', 8, 'Visceral fat · lean mass', 'Targets the deep belly fat and helps preserve lean mass during rapid weight loss. Added last, at bedtime, once the routine is stable.', 'By week 14: waist dropping faster than weight, and strength holding.', true],
-      ['5-Amino-1MQ', 12, 'Fat-cell metabolism', 'Optional and experimental. Only for experienced users, after everything else is dialled in.', 'Track waist weekly.', true],
-    ], avoid: 'Avoid CJC/Ipamorelin here: it raises appetite and fights Retatrutide. Protein (2g/kg) and lifting 2–4x a week are non-negotiable to keep muscle.' },
+    ], more: 3, avoid: 'Avoid CJC/Ipamorelin here: it raises appetite and fights Retatrutide. Protein (2g/kg) and lifting 2–4x a week are non-negotiable to keep muscle.' },
   skin: { icon: '✨', name: 'Skin & Hair', tag: 'Glow, collagen, density',
     intro: 'Collagen first, then a dedicated hair peptide, then brightness.', cycle: '12 weeks on / 4 weeks off',
     steps: [
       ['GHK-Cu', 0, 'Collagen & skin quality', 'The cornerstone: collagen, firmness, scar softening and hair support. Starts first because the copper peptides need to be dosed together carefully.', 'By week 3: visible glow and smoother skin texture.'],
-      ['AHK-Cu', 3, 'Hair follicle support', 'The targeted hair peptide. When it comes in, lower the GHK-Cu dose so the two together stay under about 4mg of copper peptide a day.', 'Shedding drops over weeks 6–10, then thicker roots.'],
-      ['Glutathione', 6, 'Brightness · antioxidant', 'Adds clarity and an even tone on top of collagen work. Lower risk, so it slots in easily.', 'By week 10: brighter, clearer, more even skin.', true],
-      ['TB-500', 9, 'Hair (systemic)', 'Optional for hair-focused users. It activates follicle stem cells body-wide.', 'Hairline photos every 4 weeks.', true],
-    ], avoid: 'Copper load: GHK-Cu + AHK-Cu together should stay under about 4mg a day. If tanning is a goal, run Melanotan 1 as a separate cycle, never alongside PT-141.' },
+    ], more: 3, avoid: 'Copper load: GHK-Cu + AHK-Cu together should stay under about 4mg a day. If tanning is a goal, run Melanotan 1 as a separate cycle, never alongside PT-141.' },
   mind: { icon: '🧠', name: 'Focus & Mood', tag: 'Calm, focus, memory',
     intro: 'Calm the baseline first, then sharpen focus on top of it.', cycle: '2–4 week courses with breaks',
     steps: [
       ['Selank', 0, 'Calm baseline', 'Starts first to lower background anxiety and mental noise. Focus tools work far better on a calm mind, and Selank also takes the edge off Semax later.', 'By week 2: calmer under pressure, fewer racing thoughts.'],
-      ['Semax', 2, 'Focus & learning', 'Added on top for sharper focus and recall. Morning doses only, so sleep isn\'t affected.', 'By week 4: longer focused work blocks and quicker recall.'],
-      ['Tesamorelin', 5, 'Cognition (trial-backed)', 'Optional. Improved verbal memory and executive function in trials, with fat-loss benefits on top.', 'Measured over 6–10 weeks.', true],
-    ], avoid: 'Dihexa is experimental and not part of this plan. Don\'t mix Selank with alcohol or sedatives.' },
+    ], more: 2, avoid: 'Dihexa is experimental and not part of this plan. Don\'t mix Selank with alcohol or sedatives.' },
   longevity: { icon: '🧬', name: 'Longevity', tag: 'Energy, cell health',
     intro: 'Fuel the cells first, then improve metabolism, then layer in short anti-ageing courses.', cycle: 'Blocks of 8–12 weeks; Epithalon 10 days every 3 months',
     steps: [
       ['NAD+', 0, 'Cellular energy', 'Starts first because it fuels everything else: mitochondria, DNA repair and sirtuins. Its early flushing settles before anything else joins.', 'By week 3: steadier energy and clearer thinking.'],
-      ['MOTS-C', 3, 'Metabolic health', 'Builds on NAD+ by improving how cells burn fuel. The two are a natural pair.', 'By week 6: better endurance and steadier energy.'],
-      ['Epithalon', 6, 'Telomere course', 'A short 10-day course, not a daily add-on. Easy to slot in once the base is stable, then repeat every 3 months.', 'Deeper sleep and vivid dreams during the course.'],
-      ['Glutathione', 9, 'Antioxidant defence', 'Optional finisher for antioxidant and liver support.', 'Better recovery and clearer skin.', true],
-    ], avoid: 'FOXO4-DRI is research-only and not part of this plan.' },
+    ], more: 3, avoid: 'FOXO4-DRI is research-only and not part of this plan.' },
   gut: { icon: '🌿', name: 'Gut Health', tag: 'Bloating, lining, inflammation',
     intro: 'Rebuild the gut lining first, then calm the inflammation.', cycle: '8–12 weeks on / 4 weeks off',
     steps: [
       ['BPC-157', 0, 'Gut lining repair', 'Originally derived from a stomach protein. It repairs the lining and supports the gut-brain axis, so it leads.', 'By week 3: less bloating and cleaner digestion.'],
-      ['KPV', 2, 'Inflammation control', 'Adds targeted anti-inflammatory action. BPC-157 rebuilds, KPV calms: the classic gut pairing.', 'By week 5: steadier day-to-day gut comfort.'],
-      ['Glutathione', 6, 'Antioxidant support', 'Optional, for liver and antioxidant support once the gut has settled.', 'Better energy and recovery.', true],
-    ], avoid: 'Never stop prescribed IBD or colitis medication to use these.' },
+    ], more: 2, avoid: 'Never stop prescribed IBD or colitis medication to use these.' },
 };
 
 // ── STACK BUILDER: CUSTOM ORDER DATA ──
@@ -3575,17 +3634,31 @@ function stepHTML(i, name, week, role, why, check, opt) {
 }
 function renderGoal() {
   const g = GOALS[curGoal];
+  const locked = !!g.more;
   const steps = g.steps.filter(s => curLevel === 'full' || !s[5]);
-  let h = '<div class="plan-head"><b>' + g.icon + ' ' + g.name + '</b>: ' + g.intro + '<br>Cycle: <b>' + g.cycle + '</b> · ' + steps.length + ' peptides over ' + (steps[steps.length - 1][1] + 2) + '+ weeks</div>';
+  let h = '<div class="plan-head"><b>' + g.icon + ' ' + g.name + '</b>: ' + g.intro + '<br>Cycle: <b>' + g.cycle + '</b> · ' + (locked ? (g.more + 1) + ' peptides, step 1 free' : steps.length + ' peptides over ' + (steps[steps.length - 1][1] + 2) + '+ weeks') + '</div>';
   steps.forEach((s, i) => {
     if (i > 0) h += '<div class="gap-pill">⏱ Wait <b>' + (s[1] - steps[i - 1][1]) + ' weeks</b> before adding</div>';
-    h += stepHTML(i + 1, s[0], s[1] === 0 ? 'Start · Week 0' : 'Add at week ' + s[1], s[2], s[3], i < steps.length - 1 ? s[4] : s[4] + ' Full stack is now running.', s[5]);
+    h += stepHTML(i + 1, s[0], s[1] === 0 ? 'Start · Week 0' : 'Add at week ' + s[1], s[2], s[3], locked || i < steps.length - 1 ? s[4] : s[4] + ' Full stack is now running.', s[5]);
   });
+  if (locked) h += '<div class="gap-pill">🔒 <b>' + g.more + ' more step' + (g.more === 1 ? '' : 's') + '</b> in the full plan</div>';
   h += '<div class="warn-box"><strong>Avoid In This Stack</strong>' + g.avoid + '</div>';
   h += '<div class="note-box">Week timings and orders are anecdotal community practice, built on the one-at-a-time rule. Doses for each peptide are on its card and in the calculator.</div>';
   document.getElementById('stackPlan').innerHTML = h;
+  document.getElementById('levelSeg').style.display = locked ? 'none' : '';
+  const pay = document.getElementById('stack-plans');
+  pay.style.display = locked ? '' : 'none';
+  if (locked) showPayBox(pay);
 }
+document.getElementById('stack-plans').addEventListener('premium-unlocked', e => {
+  const steps = JSON.parse(e.currentTarget.querySelector('.plan-steps').textContent);
+  Object.keys(steps).forEach(k => { GOALS[k].steps = steps[k]; delete GOALS[k].more; });
+  document.querySelectorAll('.goal-btn.locked').forEach(b => b.classList.remove('locked'));
+  if (document.getElementById('stackGoalWrap').style.display !== 'none') renderGoal();
+  e.currentTarget.style.display = ''; // shows their unlock code
+});
 function renderCustom() {
+  document.getElementById('stack-plans').style.display = 'none';
   const chosen = [...document.querySelectorAll('#pickGrid input:checked')].map(i => i.value);
   document.querySelectorAll('#pickGrid .pick').forEach(p => p.classList.toggle('on', p.querySelector('input').checked));
   if (!chosen.length) { document.getElementById('stackPlan').innerHTML = '<div class="plan-head">Tick at least one peptide to build your plan.</div>'; return; }
@@ -3613,7 +3686,7 @@ function stackLevel(l, btn) { curLevel = l; btn.parentElement.querySelectorAll('
 function pickGoal(k, btn) { curGoal = k; document.querySelectorAll('.goal-btn').forEach(b => b.classList.toggle('active', b === btn)); renderGoal(); }
 (function () {
   document.getElementById('goalGrid').innerHTML = Object.entries(GOALS).map(([k, g], i) =>
-    '<button class="goal-btn' + (i === 0 ? ' active' : '') + '" onclick="pickGoal(\'' + k + '\',this)"><span class="gi">' + g.icon + '</span><b>' + g.name + '</b><small>' + g.tag + '</small></button>').join('');
+    '<button class="goal-btn' + (i === 0 ? ' active' : '') + (g.more ? ' locked' : '') + '" onclick="pickGoal(\'' + k + '\',this)"><span class="gi">' + g.icon + '</span><b>' + g.name + '</b><small>' + g.tag + '</small></button>').join('');
   document.getElementById('pickGrid').innerHTML = Object.keys(PEP).map(n =>
     '<label class="pick"><input type="checkbox" value="' + n + '" onchange="renderCustom()">' + n.replace(' (No DAC) + Ipamorelin', '/Ipa').replace('Wolverine Stack (BPC-157 + TB-500)', 'Wolverine Stack') + '</label>').join('');
   renderGoal();
@@ -3629,6 +3702,7 @@ const FAQ = [
   ['Can I start several peptides at once?', 'Don\'t. Add one at a time with at least 2 weeks in between. If something feels off, you\'ll know exactly which peptide caused it, and you\'ll learn what each one actually does for you. The Stack Builder lays out the order.'],
   ['How soon will I notice something?', 'It depends on the peptide. Some, like PT-141, act within hours. Repair peptides often show results in 1–2 weeks. Hair and collagen take longer. Each card\'s Timeline tab shows what to expect week by week.'],
   ['How do I keep my bum on Reta?', 'Train glutes 2–3 times a week, eat 2g of protein per kg of bodyweight a day, lose weight steadily and sleep 7–9 hours. You will lose some fat there, but you can protect the muscle that gives it shape. The full plan is in the premium Keep Your Glutes tab on the Retatrutide card.'],
+  ['What are the premium tabs?', 'Step-by-step plans that go further than the free guide: keeping your glutes or your size on Reta, fixing a tendon, a full skin routine, flattening your belly, and the complete stack plans. Look for the 🔒. Everything else, including dosing, side effects and safety warnings, stays free.'],
   ['Do I need to cycle peptides?', 'Most are run in cycles, such as 12 weeks on and 4 off, to keep the body responsive. The Cycle Length box on each card gives the usual pattern.'],
   ['What if I miss a dose?', 'Just take the next one at the usual time. Don\'t double up to catch up.'],
   ['Can I mix two peptides in the same syringe?', 'It\'s best not to unless they\'re sold as a blend (like the Wolverine or CJC/Ipamorelin pens). Separate injections keep dosing accurate and avoid any interaction in the syringe.'],
